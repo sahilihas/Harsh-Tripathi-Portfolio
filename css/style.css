@@ -1,179 +1,348 @@
 /* ==========================================================================
-   HARSH TRIPATHI PORTFOLIO — Inspired by Abhijeet Bhale Portfolio
-   Accent: #1DCD9F | Display Font: Special Gothic Expanded One + Space Grotesk
-   Includes Dark Mode (default #000/#111) & Light Mode Support
+   HARSH TRIPATHI — ANIME / MANGA EDITORIAL PORTFOLIO
+   Themes: SHIBUYA NIGHT (Dark) & MANGA PAPER (Light)
+   Fonts: Dela Gothic One, Chakra Petch, Noto Sans JP, Plus Jakarta Sans, Space Mono
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --bg-card: #111111;
-  --bg-nav: rgba(0, 0, 0, 0.82);
-  --text-primary: #ffffff;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
-  --border-subtle: #1f2937;
-  --accent: #1DCD9F;
-  --accent-hover: #17b890;
-  --accent-glow: rgba(29, 205, 159, 0.35);
-  --stroke-color: rgba(255, 255, 255, 0.65);
-  --project-card-bg: #ffffff;
-  --project-card-text: #000000;
-  --project-card-sub: #374151;
-  --project-badge-bg: #f3f4f6;
-  --project-badge-text: #111827;
+  --bg-primary: #090b14;
+  --bg-secondary: #0f1324;
+  --bg-card: #141930;
+  --bg-card-alt: #0d1122;
+  --bg-nav: rgba(9, 11, 20, 0.86);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b96b8;
+  --accent-primary: #ff3366;
+  --accent-primary-hover: #e11d48;
+  --accent-secondary: #00e5ff;
+  --accent-gold: #ffb703;
+  --accent-glow: rgba(255, 51, 102, 0.42);
+  --cyan-glow: rgba(0, 229, 255, 0.32);
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --ink-border: #2a3358;
+  --ink-border-strong: rgba(255, 51, 102, 0.72);
+  --hard-shadow: 6px 6px 0px rgba(255, 51, 102, 0.55);
+  --hard-shadow-cyan: 6px 6px 0px rgba(0, 229, 255, 0.48);
+  --stroke-color: rgba(248, 250, 252, 0.78);
+  --halftone-dot: rgba(255, 255, 255, 0.04);
+  --hero-overlay: linear-gradient(
+    110deg,
+    rgba(9, 11, 20, 0.92) 0%,
+    rgba(9, 11, 20, 0.72) 52%,
+    rgba(9, 11, 20, 0.58) 100%
+  );
+  --hero-bottom-fade: linear-gradient(to top, #090b14 0%, transparent 100%);
+  --badge-bg: rgba(0, 229, 255, 0.12);
+  --badge-text: #00e5ff;
+  --badge-border: rgba(0, 229, 255, 0.35);
+  --input-bg: rgba(9, 11, 20, 0.78);
+  --loader-bg: #070912;
+  --project-surface: #12172c;
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-nav: rgba(248, 250, 252, 0.88);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --border-subtle: #e2e8f0;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-glow: rgba(16, 185, 129, 0.25);
-  --stroke-color: rgba(15, 23, 42, 0.65);
-  --project-card-bg: #ffffff;
-  --project-card-text: #0f172a;
-  --project-card-sub: #475569;
-  --project-badge-bg: #f1f5f9;
-  --project-badge-text: #0f172a;
+  --bg-primary: #f7f3ea;
+  --bg-secondary: #ece5d5;
+  --bg-card: #fffdf8;
+  --bg-card-alt: #f1ece0;
+  --bg-nav: rgba(247, 243, 234, 0.92);
+  --text-primary: #11131e;
+  --text-secondary: #262b40;
+  --text-muted: #555c74;
+  --accent-primary: #e63946;
+  --accent-primary-hover: #c81e30;
+  --accent-secondary: #0369a1;
+  --accent-gold: #b45309;
+  --accent-glow: rgba(230, 57, 70, 0.28);
+  --cyan-glow: rgba(3, 105, 161, 0.22);
+  --border-subtle: rgba(17, 19, 30, 0.18);
+  --ink-border: #11131e;
+  --ink-border-strong: #11131e;
+  --hard-shadow: 6px 6px 0px #11131e;
+  --hard-shadow-cyan: 6px 6px 0px #e63946;
+  --stroke-color: #11131e;
+  --halftone-dot: rgba(17, 19, 30, 0.065);
+  --hero-overlay: linear-gradient(
+    110deg,
+    rgba(247, 243, 234, 0.93) 0%,
+    rgba(247, 243, 234, 0.80) 50%,
+    rgba(247, 243, 234, 0.45) 100%
+  );
+  --hero-bottom-fade: linear-gradient(to top, #f7f3ea 0%, transparent 100%);
+  --badge-bg: rgba(230, 57, 70, 0.1);
+  --badge-text: #b91c1c;
+  --badge-border: #11131e;
+  --input-bg: #ffffff;
+  --loader-bg: #f7f3ea;
+  --project-surface: #fffdf8;
 }
 
-* {
+/* ==========================================================================
+   BASE & TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: "Inter", "Space Grotesk", sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
+  line-height: 1.6;
 }
 
-/* Theme Adaptive Utility Overrides */
-[data-theme="light"] .theme-bg-primary {
-  background-color: var(--bg-primary) !important;
-  color: var(--text-primary) !important;
+.font-display {
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
 }
 
-[data-theme="light"] .theme-bg-secondary {
-  background-color: var(--bg-secondary) !important;
-  color: var(--text-primary) !important;
+.font-tech {
+  font-family: "Chakra Petch", "Noto Sans JP", sans-serif;
 }
 
-[data-theme="light"] .theme-card {
-  background-color: var(--bg-card) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-subtle) !important;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
+.font-jp {
+  font-family: "Noto Sans JP", sans-serif;
 }
 
-[data-theme="light"] .journey-card {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #1DCD9F !important;
-  box-shadow: 0 10px 30px -10px rgba(29, 205, 159, 0.18) !important;
+.font-mono-jp {
+  font-family: "Space Mono", "Noto Sans JP", monospace;
 }
 
-[data-theme="light"] .theme-text-sub {
-  color: var(--text-secondary) !important;
+/* Subtle Manga Screentone Halftone Background */
+.halftone-bg {
+  background-image: radial-gradient(var(--halftone-dot) 1.35px, transparent 1.35px);
+  background-size: 16px 16px;
 }
 
-[data-theme="light"] .theme-text-muted {
-  color: var(--text-muted) !important;
+.halftone-bg-dense {
+  background-image: radial-gradient(var(--halftone-dot) 1.2px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+.section-surface-primary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.section-surface-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.section-divider {
+  border-top: 2px solid var(--border-subtle);
+  position: relative;
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.text-cyan {
+  color: var(--accent-secondary);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-sub {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Global Sakura Petals Canvas */
+#sakura-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+#sakura-canvas.petals-hidden {
+  opacity: 0;
 }
 
 /* ==========================================================================
-   LOADING ANIMATION (#loading)
+   ANIME EPISODE CUT-IN LOADER (#loading)
    ========================================================================== */
 #loading {
-  background-color: #000000;
+  background: var(--loader-bg);
   z-index: 9999;
-  contain: layout style paint;
+  overflow: hidden;
+  transition: opacity 0.55s ease;
+}
+
+.loader-slash {
+  position: absolute;
+  width: 160%;
+  height: 14px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-primary) 25%, var(--accent-secondary) 75%, transparent 100%);
+  transform: rotate(-14deg);
+  opacity: 0.9;
+  box-shadow: 0 0 28px var(--accent-glow);
+  animation: slashSweep 1.2s ease forwards;
+}
+
+@keyframes slashSweep {
+  0% {
+    transform: rotate(-14deg) translateX(-40%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-14deg) translateX(40%);
+    opacity: 0;
+  }
+}
+
+.loading-ep {
+  font-family: "Space Mono", "Noto Sans JP", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  color: var(--accent-secondary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
 }
 
 .loading-text span {
   display: inline-block;
-  opacity: 0.1;
-  transition: opacity 0.3s ease;
-  font-size: clamp(2.5rem, 8vw, 6rem);
-  font-family: "Special Gothic Expanded One", sans-serif;
-  font-weight: 800;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(2.8rem, 9vw, 6.2rem);
+  color: var(--text-primary);
+  opacity: 0.12;
   position: relative;
-  color: rgba(255, 255, 255, 0.1);
+  text-shadow: 4px 4px 0px var(--accent-primary);
 }
 
 .loading-text span::after {
   content: "";
   position: absolute;
-  bottom: -10px;
   left: 0;
+  bottom: -8px;
   width: 100%;
-  height: 4px;
-  background: #1DCD9F;
-  box-shadow: 0 0 12px #1DCD9F, 0 0 25px #1DCD9F;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  height: 5px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 14px var(--accent-glow);
+  transform: skewX(-18deg);
+}
+
+.loader-bar-track {
+  width: min(320px, 75vw);
+  height: 6px;
+  border: 1.5px solid var(--ink-border);
+  background: rgba(148, 163, 184, 0.15);
+  margin-top: 1.75rem;
+  overflow: hidden;
+  transform: skewX(-16deg);
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  animation: loaderFill 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes loaderFill {
+  to {
+    width: 100%;
+  }
 }
 
 /* ==========================================================================
-   RIGHT-SIDE SCROLL INDICATOR
+   RIGHT-SIDE SCROLL ENERGY BAR (KATANA GAUGE)
    ========================================================================== */
 #scroll-bar {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 220px;
+  width: 6px;
+  background: rgba(148, 163, 184, 0.25);
+  border: 1px solid var(--ink-border);
+  border-radius: 999px;
+  z-index: 60;
   cursor: pointer;
 }
 
 #scroll-indicator {
-  box-shadow: 0 0 10px #1DCD9F, 0 0 20px #1DCD9F;
-  contain: layout style;
-  will-change: height;
+  width: 100%;
+  height: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transition: height 0.12s linear;
+}
+
+@media (max-width: 640px) {
+  #scroll-bar {
+    right: 6px;
+    height: 140px;
+    width: 4px;
+  }
 }
 
 /* ==========================================================================
-   LEFT-SIDE FIXED VERTICAL EMAIL
+   LEFT-SIDE FIXED VERTICAL EMAIL (MANGA MARGIN STYLE)
    ========================================================================== */
 .fixed-email {
   position: fixed;
-  left: -95px;
+  left: -102px;
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
-  font-family: monospace;
-  font-size: 15px;
-  color: #1DCD9F;
-  text-decoration: none;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 2px;
+  color: var(--accent-primary);
+  text-decoration: none;
   z-index: 50;
-  padding: 6px 12px;
-  transition: color 0.3s ease, transform 0.3s ease;
+  padding: 6px 14px;
+  transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .fixed-email:hover {
-  color: var(--text-primary);
-  transform: translateY(-50%) rotate(-90deg) scale(1.05);
+  color: var(--accent-secondary);
+  transform: translateY(-50%) rotate(-90deg) translateX(4px);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .fixed-email {
     display: none;
   }
 }
 
 /* ==========================================================================
-   TOP NAVBAR & THEME SWITCHER
+   NAVBAR
    ========================================================================== */
 .site-navbar {
   position: fixed;
@@ -184,37 +353,52 @@ body {
   background: var(--bg-nav);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(29, 205, 159, 0.15);
+  border-bottom: 2px solid var(--ink-border);
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-brand {
-  font-family: "Special Gothic Expanded One", sans-serif;
+  font-family: "Dela Gothic One", sans-serif;
   letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+.nav-brand-jp {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.14em;
+  display: block;
+  line-height: 1;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-secondary);
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
+  padding: 4px 0;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: #1DCD9F;
+  color: var(--accent-primary);
 }
 
 .nav-link::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -4px;
+  bottom: -2px;
   width: 0;
-  height: 2px;
-  background: #1DCD9F;
-  box-shadow: 0 0 8px #1DCD9F;
+  height: 3px;
+  background: var(--accent-primary);
+  transform: skewX(-18deg);
   transition: width 0.25s ease;
 }
 
@@ -223,481 +407,790 @@ body {
   width: 100%;
 }
 
-.theme-toggle-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px solid #1DCD9F;
-  background: transparent;
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-card);
   color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
+  box-shadow: 2px 2px 0px var(--accent-primary);
 }
 
-.theme-toggle-btn:hover {
-  background: #1DCD9F;
-  color: #000;
-  box-shadow: 0 0 15px rgba(29, 205, 159, 0.5);
+.nav-icon-btn:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--accent-secondary);
 }
 
-/* ==========================================================================
-   HERO SECTION & OUTLINE-STROKE NEON HOVER HEADING
-   ========================================================================== */
-#line-waves-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: auto;
+.nav-icon-btn.active-petals {
+  color: #ff6b9d;
 }
 
-#line-waves-container canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero-left h1.greeting-line {
-  font-family: "Special Gothic Expanded One", sans-serif;
-  font-weight: 400;
-}
-
-/* Signature Outline-to-Neon-Fill Button from Reference + Solid/Outline Split */
-.button {
-  margin: 0;
-  height: auto;
-  background: transparent;
-  padding: 0;
-  border: none;
-  cursor: pointer;
-  --border-right: 6px;
-  --text-stroke-color: var(--stroke-color);
-  --animation-color: #1DCD9F;
-  --fs-size: clamp(2.4rem, 5.2vw, 4.4rem);
-  letter-spacing: 3px;
-  text-decoration: none;
-  font-size: var(--fs-size);
-  font-family: "Special Gothic Expanded One", sans-serif;
-  position: relative;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--text-stroke-color);
-  line-height: 1.15;
-  text-align: left;
-  display: inline-block;
-}
-
-/* Keep HARSH solid & TRIPATHI outlined in default state, then neon sweep on hover */
-.button .solid-part {
-  color: var(--text-primary);
-  -webkit-text-stroke: 0px transparent;
-}
-
-.button .outline-part {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--text-stroke-color);
-}
-
-.hover-text {
-  position: absolute;
-  box-sizing: border-box;
-  color: var(--animation-color);
-  width: 0%;
-  inset: 0;
-  border-right: var(--border-right) solid var(--animation-color);
-  overflow: hidden;
-  transition: 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-text-stroke: 1px var(--animation-color);
-  white-space: nowrap;
-}
-
-.button:hover .hover-text {
-  width: 100%;
-  filter: drop-shadow(0 0 23px var(--animation-color));
-}
-
-/* Hero Glowing CTA Button (.shadow__btn) */
-.shadow__btn {
-  padding: 12px 24px;
-  border: none;
-  font-size: 16px;
-  color: #fff;
-  border-radius: 8px;
-  letter-spacing: 3px;
+.nav-cv-btn {
+  font-family: "Chakra Petch", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  transition: 0.4s;
-  transition-property: box-shadow, transform;
-  background: #1DCD9F;
-  box-shadow: 0 0 25px #1DCD9F;
-  font-family: "Special Gothic Expanded One", sans-serif;
-  cursor: pointer;
+  letter-spacing: 0.08em;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: 2px solid var(--ink-border-strong);
+  padding: 7px 15px;
+  transform: skewX(-8deg);
+  box-shadow: 3px 3px 0px var(--accent-secondary);
+  transition: all 0.2s ease;
+}
+
+.nav-cv-btn > span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  transform: skewX(8deg);
 }
 
-.shadow__btn:hover {
-  box-shadow: 0 0 5px #1DCD9F, 0 0 25px #1DCD9F, 0 0 50px #1DCD9F,
-    0 0 100px #1DCD9F;
-  transform: translateY(-2px);
-}
-
-.outline__btn {
-  padding: 12px 24px;
-  border: 1.5px solid #1DCD9F;
-  font-size: 15px;
-  color: var(--text-primary);
-  border-radius: 8px;
-  letter-spacing: 2px;
-  font-weight: 600;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-  background: transparent;
-  font-family: "Special Gothic Expanded One", sans-serif;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.outline__btn:hover {
-  background: rgba(29, 205, 159, 0.12);
-  border-color: #1DCD9F;
-  color: #1DCD9F;
-  transform: translateY(-2px);
+.nav-cv-btn:hover {
+  transform: skewX(-8deg) translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--accent-secondary);
 }
 
 /* ==========================================================================
-   SECTION HEADINGS
+   MANGA PANELS, TAGS, HANKO STAMP & VERTICAL CHAPTER MARKERS
    ========================================================================== */
+.manga-panel {
+  background: var(--bg-card);
+  border: 2px solid var(--ink-border);
+  box-shadow: var(--hard-shadow);
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.manga-panel:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--accent-primary);
+  box-shadow: 9px 9px 0px var(--accent-secondary);
+}
+
+/* Diagonal anime chamfer corner panel */
+.anime-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+}
+
+.manga-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-family: "Chakra Petch", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0px var(--accent-secondary);
+}
+
+.manga-tag > span {
+  transform: skewX(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manga-tag-alt {
+  background: var(--bg-card);
+  color: var(--accent-secondary);
+  border: 2px solid var(--ink-border);
+  box-shadow: 3px 3px 0px var(--accent-primary);
+}
+
+/* Japanese Hanko Seal Stamp */
+.hanko-seal {
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid #e63946;
+  border-radius: 5px;
+  color: #e63946;
+  font-family: "Noto Sans JP", serif;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+  background: rgba(230, 57, 70, 0.08);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Decorative Vertical Japanese Watermark */
+.vertical-jp-deco {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--text-primary);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .vertical-jp-deco {
+  opacity: 0.06;
+}
+
+/* Section Heading with Solid + -webkit-text-stroke Outline Pair */
 .section-heading {
-  font-family: "Special Gothic Expanded One", sans-serif;
-  letter-spacing: 1.5px;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 .stroke-word {
   color: transparent;
-  -webkit-text-stroke: 1.5px #1DCD9F;
+  -webkit-text-stroke: 2px var(--accent-primary);
+}
+
+[data-theme="light"] .stroke-word {
+  -webkit-text-stroke: 2px var(--ink-border);
+  text-shadow: 3px 3px 0px rgba(230, 57, 70, 0.35);
 }
 
 /* ==========================================================================
-   ABOUT SECTION — SOCIAL ICONS (.example-2) & DOWNLOAD BUTTON
+   HERO SECTION & ANIME BACKDROP
    ========================================================================== */
-ul.example-2 {
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/anime-bg-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+  filter: saturate(1.12);
+  z-index: 0;
+}
+
+[data-theme="light"] .hero-bg-image {
+  filter: saturate(0.85) brightness(1.08) contrast(0.95);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+  z-index: 1;
+}
+
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: var(--hero-bottom-fade);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Subtle Manga Speedlines Accent on Hero */
+.hero-speedlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.06;
+  background: repeating-conic-gradient(
+    from 0deg at 76% 44%,
+    transparent 0deg 6deg,
+    var(--accent-secondary) 6deg 7deg,
+    transparent 7deg 14deg
+  );
+  mask-image: radial-gradient(circle at 76% 44%, transparent 22%, black 75%);
+  -webkit-mask-image: radial-gradient(circle at 76% 44%, transparent 22%, black 75%);
+}
+
+/* Signature Outline-Stroke + Neon Hover Fill Heading */
+.hero-name-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  text-align: left;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(2.3rem, 5.4vw, 4.65rem);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  --hover-accent: var(--accent-primary);
+}
+
+.hero-name-btn .actual-text {
+  display: inline-block;
+}
+
+.hero-name-btn .solid-part {
+  color: var(--text-primary);
+  text-shadow: 4px 4px 0px rgba(255, 51, 102, 0.35);
+}
+
+.hero-name-btn .outline-part {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--stroke-color);
+}
+
+.hero-name-btn .hover-text {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--hover-accent);
+  -webkit-text-stroke: 1.5px var(--hover-accent);
+  border-right: 6px solid var(--accent-secondary);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hero-name-btn:hover .hover-text {
+  width: 100%;
+  filter: drop-shadow(0 0 18px var(--accent-glow));
+}
+
+/* Anime CTA Buttons */
+.anime-btn-primary {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: 2px solid var(--ink-border-strong);
+  transform: skewX(-10deg);
+  box-shadow: 5px 5px 0px var(--accent-secondary);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.anime-btn-primary > span {
+  transform: skewX(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anime-btn-primary:hover {
+  transform: skewX(-10deg) translate(-3px, -3px);
+  box-shadow: 8px 8px 0px var(--accent-secondary);
+}
+
+.anime-btn-outline {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 13px 26px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid var(--ink-border);
+  transform: skewX(-10deg);
+  box-shadow: 5px 5px 0px var(--accent-primary);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.anime-btn-outline > span {
+  transform: skewX(10deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anime-btn-outline:hover {
+  background: var(--accent-secondary);
+  color: #090b14;
+  border-color: #090b14;
+  transform: skewX(-10deg) translate(-3px, -3px);
+  box-shadow: 8px 8px 0px var(--accent-primary);
+}
+
+/* Character Status Card (JRPG / Anime Dossier in Hero) */
+.status-bar-track {
+  height: 8px;
+  width: 100%;
+  background: rgba(148, 163, 184, 0.2);
+  border: 1px solid var(--ink-border);
+  overflow: hidden;
+  transform: skewX(-14deg);
+}
+
+.status-bar-fill {
+  height: 100%;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.status-bar-crimson {
+  background: linear-gradient(90deg, #ff3366, #ff6b8b);
+}
+
+.status-bar-cyan {
+  background: linear-gradient(90deg, #00b4d8, #00e5ff);
+}
+
+.status-bar-gold {
+  background: linear-gradient(90deg, #f59e0b, #ffd166);
+}
+
+/* ==========================================================================
+   ABOUT SECTION — INTERACTIVE ANIME / REAL PORTRAIT SWITCH
+   ========================================================================== */
+.portrait-frame {
+  position: relative;
+  border: 3px solid var(--ink-border);
+  box-shadow: 10px 10px 0px var(--accent-primary);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portrait-frame:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 13px 13px 0px var(--accent-secondary);
+}
+
+.portrait-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.portrait-frame .img-real {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.portrait-frame.show-real .img-anime {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.portrait-frame.show-real .img-real {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.portrait-mode-switch {
+  display: inline-flex;
+  border: 2px solid var(--ink-border);
+  background: var(--bg-card);
+  transform: skewX(-10deg);
+  overflow: hidden;
+  box-shadow: 4px 4px 0px var(--accent-primary);
+}
+
+.portrait-mode-btn {
+  padding: 7px 16px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.portrait-mode-btn > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.portrait-mode-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Social Tooltip Icons */
+ul.social-deck {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
-  justify-content: flex-start;
-  align-items: center;
   flex-wrap: wrap;
   gap: 14px;
 }
 
-.example-2 .icon-content {
+.social-deck .icon-content {
   position: relative;
 }
 
-.example-2 .icon-content .tooltip {
+.social-deck .icon-content .tooltip {
   position: absolute;
-  top: -38px;
+  top: -36px;
   left: 50%;
   transform: translateX(-50%);
-  color: #fff;
-  padding: 5px 12px;
-  border-radius: 6px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  padding: 3px 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
   opacity: 0;
   visibility: hidden;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   white-space: nowrap;
   pointer-events: none;
 }
 
-.example-2 .icon-content:hover .tooltip {
+.social-deck .icon-content:hover .tooltip {
   opacity: 1;
   visibility: visible;
-  top: -46px;
+  top: -42px;
 }
 
-.example-2 .icon-content a {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  color: #4d4d4d;
-  background-color: #fff;
-  transition: all 0.3s ease-in-out;
-  border: 1px solid rgba(29, 205, 159, 0.3);
-}
-
-.example-2 .icon-content a:hover {
-  box-shadow: 3px 2px 45px 0px rgba(29, 205, 159, 0.35);
-  color: white;
-  transform: translateY(-3px);
-}
-
-.example-2 .icon-content a svg {
-  position: relative;
-  z-index: 1;
-  width: 24px;
-  height: 24px;
-}
-
-.example-2 .icon-content a .filled {
-  position: absolute;
-  top: auto;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  background-color: #1DCD9F;
-  transition: all 0.3s ease-in-out;
-}
-
-.example-2 .icon-content a:hover .filled {
-  height: 100%;
-}
-
-.example-2 .icon-content a[data-social="linkedin"] .filled,
-.example-2 .icon-content a[data-social="linkedin"] ~ .tooltip {
-  background-color: #0274b3;
-}
-
-.example-2 .icon-content a[data-social="github"] .filled,
-.example-2 .icon-content a[data-social="github"] ~ .tooltip {
-  background-color: #24262a;
-}
-
-.example-2 .icon-content a[data-social="email"] .filled,
-.example-2 .icon-content a[data-social="email"] ~ .tooltip {
-  background-color: #1DCD9F;
-}
-
-.example-2 .icon-content a[data-social="phone"] .filled,
-.example-2 .icon-content a[data-social="phone"] ~ .tooltip {
-  background-color: #10b981;
-}
-
-/* Animated Download Button (.download-container) */
-.download-container {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.download-label {
-  background-color: transparent;
-  border: 2px solid #1DCD9F;
+.social-deck .icon-content a {
   display: flex;
   align-items: center;
-  border-radius: 50px;
-  width: 195px;
-  cursor: pointer;
-  transition: all 0.4s ease;
-  padding: 5px;
-  position: relative;
-  overflow: hidden;
-}
-
-.download-label:hover {
-  background-color: #1DCD9F;
-  box-shadow: 0 0 25px rgba(29, 205, 159, 0.45);
-}
-
-.download-label .download-title {
-  font-size: 16px;
-  font-weight: 600;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: var(--bg-card);
   color: var(--text-primary);
-  transition: all 0.4s ease;
-  text-align: center;
-  width: 100%;
-  margin: 0;
+  border: 2px solid var(--ink-border);
+  box-shadow: 3px 3px 0px var(--accent-primary);
+  transition: all 0.2s ease;
 }
 
-.download-label:hover .download-title {
-  color: #000000;
+.social-deck .icon-content a:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--accent-secondary);
 }
 
-.download-label .download-circle {
-  height: 42px;
-  width: 42px;
-  border-radius: 50%;
-  background-color: #1DCD9F;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: all 0.4s ease;
-  position: relative;
-  flex-shrink: 0;
-}
-
-.download-label:hover .download-circle {
-  background-color: #000000;
-}
-
-.download-label .download-circle .download-icon {
-  color: #fff;
-  width: 24px;
-  transition: all 0.4s ease;
+.social-deck .icon-content a svg {
+  width: 22px;
+  height: 22px;
 }
 
 /* ==========================================================================
-   EXPERIENCE / JOURNEY CARDS & TECH STACK
+   EXPERIENCE TIMELINE
    ========================================================================== */
-.journey-card,
-.project-card,
-.edu-card,
-.cert-card {
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+.timeline-spine {
+  background: linear-gradient(
+    180deg,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 55%,
+    var(--accent-gold) 100%
+  );
 }
 
-.journey-card:hover,
-.edu-card:hover,
-.cert-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 32px -8px rgba(29, 205, 159, 0.28);
+.timeline-diamond {
+  width: 18px;
+  height: 18px;
+  background: var(--accent-primary);
+  border: 3px solid var(--bg-primary);
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 0 0 0 2px var(--accent-secondary), 0 0 18px var(--accent-glow);
 }
 
+.skill-chip {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1.5px solid var(--badge-border);
+  transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   TECH STACK (ABILITY CARDS)
+   ========================================================================== */
 .tech-item {
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 13px 15px;
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  transition: all 0.25s ease;
+  border: 2px solid var(--ink-border);
+  box-shadow: 3px 3px 0px rgba(0, 229, 255, 0.28);
+  transition: all 0.22s ease;
+  position: relative;
+}
+
+[data-theme="light"] .tech-item {
+  box-shadow: 3px 3px 0px #11131e;
 }
 
 .tech-item:hover {
-  border-color: #1DCD9F;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(29, 205, 159, 0.18);
+  border-color: var(--accent-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--accent-primary);
 }
 
 /* ==========================================================================
-   PROJECTS SECTION & PARTICLES
+   PROJECT CARDS (ANIME ARC / EPISODE KEY VISUALS)
    ========================================================================== */
-#particles-projects {
-  position: absolute !important;
-  top: 0;
-  left: 0;
+.project-card {
+  background: var(--project-surface);
+  border: 2.5px solid var(--ink-border);
+  box-shadow: var(--hard-shadow);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.project-card:hover {
+  transform: translate(-4px, -5px);
+  border-color: var(--accent-primary);
+  box-shadow: 10px 10px 0px var(--accent-secondary);
+}
+
+.project-card-banner {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2.5px solid var(--ink-border);
+}
+
+.project-card-banner img {
   width: 100%;
   height: 100%;
-  z-index: 0;
-  pointer-events: none;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-card {
-  background-color: var(--project-card-bg);
-  color: var(--project-card-text);
+.project-card:hover .project-card-banner img {
+  transform: scale(1.08);
+}
+
+.project-ep-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  background: #090b14;
+  color: #00e5ff;
+  border: 1.5px solid #00e5ff;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-10deg);
+}
+
+.project-ep-badge > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card-alt);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-subtle);
+  padding: 4px 10px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   CONTACT FORM & BACK TO TOP BUTTON
+   CONTACT FORM & BACK TO TOP
    ========================================================================== */
+.contact-form input,
+.contact-form textarea {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--ink-border);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
-  border-color: #1DCD9F;
-  box-shadow: 0 0 0 3px rgba(29, 205, 159, 0.15);
-  transition: all 0.3s ease;
+  border-color: var(--accent-primary);
+  box-shadow: 4px 4px 0px var(--accent-secondary);
 }
 
-.wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.back2top-wrap {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  z-index: 1000;
+  bottom: 24px;
+  right: 26px;
+  z-index: 90;
 }
 
 .back2top-button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: rgb(20, 20, 20);
-  border: none;
-  font-weight: 600;
+  width: 46px;
+  height: 46px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: 2px solid var(--ink-border-strong);
+  box-shadow: 4px 4px 0px var(--accent-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0px 0px 0px 4px rgba(29, 205, 159, 0.3);
   cursor: pointer;
-  transition: all 0.3s ease;
-  overflow: hidden;
-  position: relative;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px);
+  transform: translateY(18px) skewX(-8deg);
+  transition: all 0.25s ease;
 }
 
 .back2top-button.show {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) skewX(-8deg);
 }
 
 .back2top-button:hover {
-  width: 140px;
-  border-radius: 50px;
-  background-color: #1DCD9F;
-  box-shadow: 0px 0px 0px 4px rgba(29, 205, 159, 0.45);
+  transform: translate(-2px, -2px) skewX(-8deg);
+  box-shadow: 6px 6px 0px var(--accent-secondary);
 }
 
-.svgIcon {
-  width: 13px;
-  transition: transform 0.3s ease;
+.back2top-button i {
+  transform: skewX(8deg);
 }
 
-.back2top-button:hover .svgIcon {
-  transform: translateY(-220%);
+/* ==========================================================================
+   PROJECT DETAIL MODAL (ANIME DOSSIER POPUP)
+   ========================================================================== */
+.dossier-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 15, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
 }
 
-.svgIcon path {
-  fill: white;
+.dossier-modal-backdrop.open {
+  display: flex;
 }
 
-.button-label {
+.dossier-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 3px solid var(--accent-primary);
+  box-shadow: 12px 12px 0px var(--accent-secondary);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  #sakura-canvas {
+    display: none;
+  }
+}
+
+/* Subtle Portrait Caption Strip */
+.portrait-caption {
   position: absolute;
-  bottom: -20px;
-  color: white;
-  font-size: 0px;
-  opacity: 0;
-  transition: all 0.3s ease;
-  white-space: nowrap;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px;
+  background: linear-gradient(to top, rgba(9, 11, 20, 0.92), transparent);
+  color: #f8fafc;
+  font-family: "Space Mono", "Noto Sans JP", monospace;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
 }
 
-.back2top-button:hover .button-label {
-  font-size: 13px;
+/* Utility reveal initial state fallback (safe if GSAP fails to load) */
+.reveal-card {
   opacity: 1;
-  bottom: unset;
+}
+
+/* Focus outline for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
-  .wrapper {
-    bottom: 20px;
-    right: 20px;
+  .manga-panel {
+    box-shadow: 4px 4px 0px var(--accent-primary);
+  }
+  [data-theme="light"] .manga-panel {
+    box-shadow: 4px 4px 0px #11131e;
+  }
+  .portrait-frame {
+    box-shadow: 7px 7px 0px var(--accent-primary);
   }
 }

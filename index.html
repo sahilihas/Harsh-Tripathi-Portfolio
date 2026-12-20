@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio / Harsh Tripathi — Associate MarTech Consultant & Software Engineer</title>
+    <title>Harsh Tripathi | ハルシュ・トリパティ — MarTech &amp; Engineering Portfolio</title>
     <meta
       name="description"
-      content="Portfolio of Harsh Tripathi — Associate MarTech Consultant at RightWave & Computer Science Engineer specializing in Adobe Marketo Engage, HubSpot, Salesforce CRM, Power Automate, React.js, and QA Automation."
+      content="Anime-styled portfolio of Harsh Tripathi — Associate MarTech Consultant at RightWave & Computer Science Engineer specializing in Adobe Marketo Engage, HubSpot, Salesforce CRM, Power Automate, React.js, and QA Automation."
     />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Special Gothic Expanded One + Space Grotesk + Inter -->
+    <!-- Google Fonts: Dela Gothic One, Chakra Petch, Noto Sans JP, Plus Jakarta Sans, Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Special+Gothic+Expanded+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -31,65 +31,83 @@
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
 
-    <!-- Custom Portfolio Styles -->
+    <!-- Custom Anime / Manga Styles -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body class="theme-bg-primary">
+  <body class="section-surface-primary">
+    <!-- Ambient Drifting Sakura Petals Layer -->
+    <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
     <!-- =====================================================================
-         LOADING SCREEN (#loading)
+         ANIME EPISODE CUT-IN LOADER (#loading)
          ===================================================================== -->
-    <div id="loading" class="fixed inset-0 flex items-center justify-center">
-      <div class="loading-text flex space-x-3 md:space-x-5">
-        <span>H</span>
-        <span>A</span>
-        <span>R</span>
-        <span>S</span>
-        <span>H</span>
+    <div id="loading" class="fixed inset-0 flex flex-col items-center justify-center px-6">
+      <div class="loader-slash"></div>
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <span class="loading-ep">第01話 // PORTFOLIO OPENING</span>
+        <div class="loading-text flex space-x-2 sm:space-x-4">
+          <span>H</span>
+          <span>A</span>
+          <span>R</span>
+          <span>S</span>
+          <span>H</span>
+        </div>
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill"></div>
+        </div>
       </div>
     </div>
 
     <!-- =====================================================================
-         RIGHT-SIDE VERTICAL SCROLL PROGRESS BAR
+         RIGHT-SIDE VERTICAL KATANA SCROLL GAUGE
          ===================================================================== -->
-    <div
-      id="scroll-bar"
-      class="fixed right-3 top-1/2 transform -translate-y-1/2 h-64 w-1.5 bg-gray-800 rounded-full z-50"
-      title="Click to jump along page"
-    >
-      <div
-        id="scroll-indicator"
-        class="w-full bg-[#1DCD9F] rounded-full h-0 transition-all duration-150"
-      ></div>
+    <div id="scroll-bar" title="Click to jump along the page">
+      <div id="scroll-indicator"></div>
     </div>
 
     <!-- =====================================================================
-         TOP NAVIGATION BAR (WITH DARK / LIGHT MODE SWITCH)
+         TOP NAVIGATION BAR (SAKURA TOGGLE + DARK/LIGHT MODE SWITCH)
          ===================================================================== -->
     <header class="site-navbar">
-      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="#hero" class="nav-brand text-xl md:text-2xl font-bold flex items-center gap-2">
-          <span>HARSH</span>
-          <span class="text-[#1DCD9F]">.</span>
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-3 group">
+          <span class="hanko-seal" aria-hidden="true">印</span>
+          <div>
+            <span class="nav-brand text-lg sm:text-xl leading-none block">
+              HARSH<span class="text-accent">.</span>
+            </span>
+            <span class="nav-brand-jp">ハルシュ・トリパティ</span>
+          </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
           <a href="#about" class="nav-link">About</a>
           <a href="#experience" class="nav-link">Experience</a>
           <a href="#tech-stack" class="nav-link">Tech Stack</a>
           <a href="#projects" class="nav-link">Projects</a>
           <a href="#education" class="nav-link">Education</a>
-          <a href="#certifications" class="nav-link">Certifications</a>
+          <a href="#certifications" class="nav-link">Certs</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
-        <div class="flex items-center gap-3">
-          <!-- Dark / Light Mode Toggle -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Sakura Petals Toggle -->
+          <button
+            id="petalToggle"
+            class="nav-icon-btn active-petals"
+            aria-label="Toggle drifting sakura petals"
+            title="Pause Sakura Petals"
+          >
+            <i class="fas fa-fan text-sm"></i>
+          </button>
+
+          <!-- Dark ("Shibuya Night") / Light ("Manga Paper") Theme Switch -->
           <button
             id="themeToggle"
-            class="theme-toggle-btn"
-            aria-label="Toggle Dark or Light Mode"
-            title="Switch Dark / Light Theme"
+            class="nav-icon-btn"
+            aria-label="Toggle Shibuya Night or Manga Paper theme"
+            title="Switch to Manga Paper (Light Mode)"
           >
             <i id="themeIcon" class="fas fa-sun text-sm"></i>
           </button>
@@ -97,16 +115,18 @@
           <a
             href="assets/Harsh_Tripathi_Resume.docx"
             download="Harsh_Tripathi_Resume.docx"
-            class="hidden sm:inline-flex items-center gap-2 bg-[#1DCD9F] text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-[#17b890] transition-all"
+            class="hidden sm:inline-flex nav-cv-btn text-xs"
           >
-            <i class="fas fa-download text-xs"></i>
-            <span>Resume</span>
+            <span>
+              <i class="fas fa-download text-[11px]"></i>
+              <span>Resume</span>
+            </span>
           </a>
 
           <!-- Mobile Menu Button -->
           <button
             id="mobileMenuBtn"
-            class="lg:hidden theme-toggle-btn"
+            class="lg:hidden nav-icon-btn"
             aria-label="Open Mobile Menu"
           >
             <i class="fas fa-bars text-sm"></i>
@@ -117,117 +137,164 @@
       <!-- Mobile Dropdown Menu -->
       <div
         id="mobileMenu"
-        class="hidden lg:hidden theme-card border-b border-gray-800 px-6 py-4 flex flex-col gap-3"
+        class="hidden lg:hidden section-surface-secondary border-t-2 border-[var(--ink-border)] px-6 py-4 flex flex-col gap-3"
       >
-        <a href="#about" class="nav-link py-1">About</a>
-        <a href="#experience" class="nav-link py-1">Experience</a>
-        <a href="#tech-stack" class="nav-link py-1">Tech Stack</a>
-        <a href="#projects" class="nav-link py-1">Projects</a>
-        <a href="#education" class="nav-link py-1">Education</a>
-        <a href="#certifications" class="nav-link py-1">Certifications</a>
-        <a href="#contact" class="nav-link py-1">Contact</a>
+        <a href="#about" class="nav-link py-1">About // プロフィール</a>
+        <a href="#experience" class="nav-link py-1">Experience // 職務経歴</a>
+        <a href="#tech-stack" class="nav-link py-1">Tech Stack // 技術スタック</a>
+        <a href="#projects" class="nav-link py-1">Projects // 作品集</a>
+        <a href="#education" class="nav-link py-1">Education // 学歴</a>
+        <a href="#certifications" class="nav-link py-1">Certifications // 認定資格</a>
+        <a href="#contact" class="nav-link py-1">Contact // 連絡先</a>
       </div>
     </header>
 
     <!-- =====================================================================
          HERO SECTION (#hero)
-         Outline-Stroke Neon Hover Heading + Interactive WebGL Line Waves
+         Makoto Shinkai Twilight Backdrop + Outline-Stroke Name + Character Dossier
          ===================================================================== -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-center justify-center px-6 md:px-16 pt-24 pb-16 overflow-hidden theme-bg-primary"
-    >
-      <!-- WebGL Line Waves Background -->
-      <div id="line-waves-container"></div>
+    <section id="hero">
+      <div class="hero-bg-image" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-speedlines" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-      <!-- Main Hero Content -->
-      <div class="relative z-10 w-full max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Column -->
         <div class="hero-left lg:col-span-7 space-y-5 text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#1DCD9F]/40 bg-[#1DCD9F]/10 text-[#1DCD9F] text-xs font-semibold tracking-wider uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#1DCD9F] animate-ping"></span>
-            Associate MarTech Consultant @RightWave
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="manga-tag">
+              <span>
+                <i class="fas fa-bolt text-xs"></i>
+                Associate MarTech Consultant @RightWave
+              </span>
+            </span>
+            <span class="manga-tag manga-tag-alt">
+              <span>東京 × 新デリー</span>
+            </span>
           </div>
 
-          <h1 class="greeting-line text-3xl md:text-5xl leading-tight">
-            Hi, I'm
-          </h1>
-
-          <!-- Signature Outline-Stroke + Neon Hover Fill Heading -->
-          <div>
-            <button class="button" data-text="HARSH TRIPATHI" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">
+          <div class="pt-1">
+            <p class="font-mono-jp text-xs sm:text-sm tracking-[0.26em] text-cyan uppercase mb-1">
+              ハルシュ・トリパティ // NEW DELHI, INDIA
+            </p>
+            <h1 class="sr-only">Harsh Tripathi</h1>
+            <button
+              type="button"
+              class="hero-name-btn"
+              onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})"
+              title="Explore Harsh Tripathi's Story"
+            >
               <span class="actual-text">
-                <span class="solid-part">&nbsp;HARSH</span>
-                <span class="outline-part"> TRIPATHI&nbsp;</span>
+                <span class="solid-part">HARSH</span><br class="sm:hidden" />
+                <span class="outline-part sm:ml-3">TRIPATHI</span>
               </span>
-              <span aria-hidden="true" class="hover-text">&nbsp;HARSH TRIPATHI&nbsp;</span>
+              <span aria-hidden="true" class="hover-text">
+                HARSH<br class="sm:hidden" /><span class="sm:ml-3">TRIPATHI</span>
+              </span>
             </button>
           </div>
 
-          <p class="text-base md:text-lg theme-text-sub max-w-2xl leading-relaxed">
-            I bridge <span class="text-[#1DCD9F] font-semibold">Marketing Technology (MarTech)</span> and
-            <span class="text-[#1DCD9F] font-semibold">Software Engineering</span> — architecting automated enterprise email ecosystems, lead scoring &amp; CRM pipelines in
-            <span class="text-[#1DCD9F] font-medium">Adobe Marketo Engage</span>,
-            <span class="text-[#1DCD9F] font-medium">HubSpot</span>, and
-            <span class="text-[#1DCD9F] font-medium">Salesforce</span>, backed by hands-on experience in
-            <span class="text-[#1DCD9F] font-medium">Power Automate</span>,
-            <span class="text-[#1DCD9F] font-medium">React.js</span>, and
-            <span class="text-[#1DCD9F] font-medium">Playwright QA</span>.
+          <p class="text-base md:text-lg text-sub max-w-2xl leading-relaxed font-medium">
+            Architecting <span class="text-accent font-bold">MarTech Automation</span> &amp;
+            <span class="text-cyan font-bold">Software Systems</span> — orchestrating enterprise email campaigns, lead scoring, and CRM pipelines across
+            <strong>Adobe Marketo Engage</strong>, <strong>HubSpot</strong>, <strong>Salesforce</strong>, and <strong>Iterable</strong>, powered by foundations in
+            <strong>Power Automate</strong>, <strong>React.js</strong>, and <strong>Playwright QA</strong>.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#contact">
-              <button class="shadow__btn">
-                <span>Hire Me</span>
-                <i class="fas fa-arrow-right text-sm"></i>
-              </button>
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#contact" class="anime-btn-primary">
+              <span>
+                <span>Start Mission</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+              </span>
             </a>
-            <a href="#projects">
-              <button class="outline__btn">
-                <span>View Projects</span>
-              </button>
+            <a href="#projects" class="anime-btn-outline">
+              <span>
+                <span>View Arcs &amp; Projects</span>
+              </span>
             </a>
           </div>
         </div>
 
-        <!-- Right Column: Quick Metrics & MarTech Architecture Card -->
+        <!-- Right Column: Anime Character Status Dossier -->
         <div class="hero-right lg:col-span-5">
-          <div class="theme-card bg-[#111]/90 backdrop-blur-md border border-[#1DCD9F]/40 rounded-2xl p-6 md:p-8 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-6">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                <span class="w-3 h-3 rounded-full bg-[#1DCD9F]"></span>
+          <div class="manga-panel anime-chamfer p-6 sm:p-7 backdrop-blur-md">
+            <div class="flex items-start justify-between gap-4 border-b-2 border-[var(--border-subtle)] pb-4 mb-5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-[var(--accent-primary)] shrink-0 shadow-[3px_3px_0_var(--accent-secondary)]">
+                  <img
+                    src="assets/harsh-anime-avatar.jpg"
+                    alt="Harsh Tripathi Anime Avatar"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <span class="font-mono-jp text-[11px] font-bold tracking-widest text-cyan uppercase">
+                    PLAYER DOSSIER // 履歴書
+                  </span>
+                  <h2 class="font-display text-lg sm:text-xl leading-tight">
+                    Harsh Tripathi
+                  </h2>
+                  <p class="font-tech text-xs font-bold text-accent uppercase tracking-wider mt-0.5">
+                    Class: MarTech Strategist &amp; Dev
+                  </p>
+                </div>
               </div>
-              <span class="text-xs font-mono text-[#1DCD9F]">harsh-tripathi.profile.ts</span>
+              <span class="hanko-seal" aria-hidden="true">勝</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 mb-6">
-              <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-[#1DCD9F] transition">
-                <div class="text-2xl md:text-3xl font-bold text-[#1DCD9F]">3</div>
-                <div class="text-xs theme-text-muted mt-1">Industry Roles (RightWave, HPCL, Itech)</div>
+            <!-- RPG Stat Bars mapped to real skills -->
+            <div class="space-y-3.5 mb-5">
+              <div>
+                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                  <span>MARTECH &amp; CRM OPS</span>
+                  <span class="text-accent">MARKETO / HUBSPOT</span>
+                </div>
+                <div class="status-bar-track">
+                  <div class="status-bar-fill status-bar-crimson" style="width: 94%"></div>
+                </div>
               </div>
-              <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-[#1DCD9F] transition">
-                <div class="text-2xl md:text-3xl font-bold text-[#1DCD9F]">8.3</div>
-                <div class="text-xs theme-text-muted mt-1">B.Tech CSE CGPA (Delhi Tech Campus)</div>
+
+              <div>
+                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                  <span>AUTOMATION &amp; QA</span>
+                  <span class="text-cyan">POWER / PLAYWRIGHT</span>
+                </div>
+                <div class="status-bar-track">
+                  <div class="status-bar-fill status-bar-cyan" style="width: 89%"></div>
+                </div>
               </div>
-              <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-[#1DCD9F] transition">
-                <div class="text-2xl md:text-3xl font-bold text-[#1DCD9F]">Marketo</div>
-                <div class="text-xs theme-text-muted mt-1">&amp; HubSpot / Iterable Migration</div>
-              </div>
-              <div class="p-4 rounded-xl bg-black/40 border border-gray-800 hover:border-[#1DCD9F] transition">
-                <div class="text-2xl md:text-3xl font-bold text-[#1DCD9F]">5+</div>
-                <div class="text-xs theme-text-muted mt-1">Global Certifications (Google, IBM, Palo Alto)</div>
+
+              <div>
+                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                  <span>FRONTEND &amp; CODE</span>
+                  <span class="text-gold">REACT / TS / KOTLIN</span>
+                </div>
+                <div class="status-bar-track">
+                  <div class="status-bar-fill status-bar-gold" style="width: 86%"></div>
+                </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-2 text-xs font-mono">
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#AdobeMarketo</span>
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#HubSpot</span>
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#SalesforceCRM</span>
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#PowerAutomate</span>
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#ReactTS</span>
-              <span class="px-2.5 py-1 rounded bg-[#1DCD9F]/15 text-[#1DCD9F]">#Playwright</span>
+            <!-- Key Resume Snapshot Grid -->
+            <div class="grid grid-cols-2 gap-3 text-left">
+              <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
+                <div class="font-display text-xl text-accent">03</div>
+                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Industry Roles</div>
+              </div>
+              <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
+                <div class="font-display text-xl text-cyan">8.3</div>
+                <div class="font-mono-jp text-[11px] text-muted mt-0.5">B.Tech CSE CGPA</div>
+              </div>
+              <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
+                <div class="font-display text-xl text-gold">03</div>
+                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Featured Arcs</div>
+              </div>
+              <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
+                <div class="font-display text-xl text-accent">05</div>
+                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Certifications</div>
+              </div>
             </div>
           </div>
         </div>
@@ -236,63 +303,87 @@
 
     <!-- =====================================================================
          ABOUT SECTION (#about)
-         Grayscale-to-Color Photo + Highlighted Bio + Social Icons + Download
+         Chapter 01 — Interactive Anime / Real Portrait Switch + Bio + Socials
          ===================================================================== -->
     <section
       id="about"
-      class="min-h-screen theme-bg-primary py-24 px-6 flex items-center justify-center border-t border-gray-900"
+      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="max-w-6xl w-full grid md:grid-cols-12 gap-12 items-center">
-        <!-- Left Side — Profile Photo -->
-        <div class="md:col-span-5 flex justify-center">
-          <div class="relative group">
-            <div class="absolute -inset-2 rounded-2xl bg-[#1DCD9F]/25 blur-lg opacity-60 group-hover:opacity-100 transition duration-500"></div>
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">プロフィール</div>
+
+      <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+        <!-- Left Side: Interactive Portrait Frame (Anime / Real Switch) -->
+        <div class="md:col-span-5 flex flex-col items-center gap-5 reveal-card">
+          <div id="portraitFrame" class="portrait-frame w-72 sm:w-80 md:w-full max-w-sm aspect-[3/4]">
             <img
-              src="assets/harsh-profile.jpg"
-              alt="Harsh Tripathi"
-              class="relative rounded-2xl w-72 md:w-80 lg:w-96 object-cover shadow-2xl border-2 border-[#1DCD9F]/50 grayscale hover:grayscale-0 transition duration-500"
+              src="assets/harsh-anime-avatar.jpg"
+              alt="Harsh Tripathi Anime Portrait"
+              class="img-anime"
             />
+            <img
+              src="assets/mynew pic.jpg"
+              alt="Harsh Tripathi Real Portrait"
+              class="img-real"
+            />
+            <div class="portrait-caption">
+              <span id="portraitCaptionText">ANIME // ハルシュ・トリパティ</span>
+              <span class="text-[#ff3366]">●</span>
+            </div>
+          </div>
+
+          <div class="portrait-mode-switch" role="group" aria-label="Portrait view mode">
+            <button id="modeAnimeBtn" type="button" class="portrait-mode-btn active">
+              <span><i class="fas fa-wand-magic-sparkles mr-1"></i> Anime</span>
+            </button>
+            <button id="modeRealBtn" type="button" class="portrait-mode-btn">
+              <span><i class="fas fa-camera mr-1"></i> Real</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right Side — Bio, Socials & Download -->
-        <div class="md:col-span-7">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            01 // WHO I AM
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold mb-6">
+        <!-- Right Side: Bio, Highlights, Social Deck & Download CV -->
+        <div class="md:col-span-7 reveal-card">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第01章 // PROTAGONIST</span>
+            </span>
+            <span class="font-mono-jp text-xs text-muted">ABOUT ME</span>
+          </div>
+
+          <h2 class="section-heading text-3xl sm:text-5xl mb-6">
             About <span class="stroke-word">Me</span>
           </h2>
 
-          <p class="text-base md:text-lg theme-text-sub leading-relaxed mb-4">
-            Hello! I'm <span class="text-[#1DCD9F] font-semibold">Harsh Tripathi</span>, a Computer Science &amp; Engineering graduate (<span class="text-[#1DCD9F]">B.Tech CSE, 8.3 CGPA</span>) based in
-            <span class="text-[#1DCD9F]">New Delhi, India</span>. I currently work as an
-            <span class="text-[#1DCD9F] font-semibold">Associate MarTech Consultant at RightWave</span>, where I manage end-to-end marketing automation ecosystems across
-            <span class="text-[#1DCD9F]">Adobe Marketo Engage</span>, <span class="text-[#1DCD9F]">HubSpot</span>,
-            <span class="text-[#1DCD9F]">Salesforce CRM</span>, and <span class="text-[#1DCD9F]">Iterable</span>.
-          </p>
+          <div class="manga-panel p-6 sm:p-8 space-y-4 mb-7">
+            <p class="text-base md:text-lg text-sub leading-relaxed">
+              Hello! I'm <span class="text-accent font-bold">Harsh Tripathi</span>, a Computer Science &amp; Engineering graduate (<strong>B.Tech CSE, 8.3 CGPA</strong>) based in
+              <strong>New Delhi, India</strong>. I currently serve as an
+              <span class="text-cyan font-bold">Associate MarTech Consultant at RightWave</span>, managing end-to-end marketing automation across
+              <strong>Adobe Marketo Engage</strong>, <strong>HubSpot</strong>, <strong>Salesforce CRM</strong>, and <strong>Iterable</strong>.
+            </p>
+            <p class="text-base md:text-lg text-sub leading-relaxed">
+              Previously, I engineered automated legal department workflows at
+              <span class="text-accent font-bold">HPCL</span> using <strong>SharePoint &amp; Power Automate</strong>, and built enterprise web interfaces and automated QA test suites as a
+              <span class="text-cyan font-bold">Software Developer Trainee at Itech Enterprises</span> with <strong>React.js, TypeScript, Playwright, and Provar</strong>.
+            </p>
 
-          <p class="text-base md:text-lg theme-text-sub leading-relaxed mb-8">
-            Prior to RightWave, I engineered legal department workflow automations at
-            <span class="text-[#1DCD9F] font-semibold">HPCL (Hindustan Petroleum Corporation Limited)</span> using
-            <span class="text-[#1DCD9F]">SharePoint &amp; Power Automate</span>, and worked as a
-            <span class="text-[#1DCD9F] font-semibold">Software Developer Trainee at Itech Enterprises</span> building
-            <span class="text-[#1DCD9F]">React.js + TypeScript</span> web interfaces and automated end-to-end test suites with
-            <span class="text-[#1DCD9F]">Playwright &amp; Provar</span>.
-          </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="skill-chip">New Delhi / Noida</span>
+              <span class="skill-chip">MarTech &amp; CRM</span>
+              <span class="skill-chip">Automation &amp; QA</span>
+              <span class="skill-chip">Full-Stack Dev</span>
+            </div>
+          </div>
 
-          <!-- Social Media Animated Tooltip Icons & Download Resume Button -->
-          <div class="flex flex-wrap items-center gap-8 mt-6">
-            <ul class="example-2">
+          <div class="flex flex-wrap items-center gap-6">
+            <ul class="social-deck">
               <li class="icon-content">
                 <a
                   href="https://www.linkedin.com/in/harsh-tripathi-997251239/"
                   aria-label="LinkedIn"
-                  data-social="linkedin"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <div class="filled"></div>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                   </svg>
@@ -304,11 +395,9 @@
                 <a
                   href="https://github.com/sahilihas"
                   aria-label="GitHub"
-                  data-social="github"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <div class="filled"></div>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
                   </svg>
@@ -317,12 +406,7 @@
               </li>
 
               <li class="icon-content">
-                <a
-                  href="mailto:harsh21tripathi@gmail.com"
-                  aria-label="Email"
-                  data-social="email"
-                >
-                  <div class="filled"></div>
+                <a href="mailto:harsh21tripathi@gmail.com" aria-label="Email">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
                   </svg>
@@ -331,12 +415,7 @@
               </li>
 
               <li class="icon-content">
-                <a
-                  href="tel:+917982163076"
-                  aria-label="Phone"
-                  data-social="phone"
-                >
-                  <div class="filled"></div>
+                <a href="tel:+917982163076" aria-label="Phone">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                   </svg>
@@ -345,35 +424,15 @@
               </li>
             </ul>
 
-            <!-- Animated Download Resume Pill -->
             <a
               href="assets/Harsh_Tripathi_Resume.docx"
               download="Harsh_Tripathi_Resume.docx"
-              target="_blank"
-              rel="noopener noreferrer"
+              class="anime-btn-primary"
             >
-              <div class="download-container">
-                <span class="download-label">
-                  <span class="download-circle">
-                    <svg
-                      class="download-icon"
-                      aria-hidden="true"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.8"
-                        d="M12 19V5m0 14-4-4m4 4 4-4"
-                      ></path>
-                    </svg>
-                  </span>
-                  <p class="download-title">Download CV</p>
-                </span>
-              </div>
+              <span>
+                <i class="fas fa-file-arrow-down text-sm"></i>
+                <span>Download CV</span>
+              </span>
             </a>
           </div>
         </div>
@@ -382,45 +441,57 @@
 
     <!-- =====================================================================
          WORK EXPERIENCE SECTION (#experience)
-         Dedicated Work Experience Timeline (Strictly Separate from Education)
+         Chapter 02 — Strictly Separate Work Experience Timeline
          ===================================================================== -->
-    <section id="experience" class="theme-bg-primary py-24 px-6 border-t border-gray-900">
-      <div class="max-w-6xl mx-auto">
+    <section
+      id="experience"
+      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+    >
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">職務経歴</div>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-16">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            02 // PROFESSIONAL CAREER
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第02章 // CAREER LOG</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Work <span class="stroke-word">Experience</span>
           </h2>
-          <p class="theme-text-muted mt-3 max-w-xl mx-auto">
-            My professional journey across Marketing Technology, Enterprise Automation, and Full-Stack / QA Engineering.
+          <p class="text-muted max-w-xl mx-auto">
+            Professional missions across Marketing Technology, Enterprise Automation, and Software / QA Engineering.
           </p>
         </div>
 
         <div class="relative">
-          <!-- Center Vertical Line -->
-          <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-[#1DCD9F]"></div>
+          <!-- Glowing Vertical Spine -->
+          <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-spine"></div>
 
           <!-- Role 1: RightWave (Left) -->
-          <div class="relative mb-16 md:mb-20 md:flex justify-start">
-            <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-6 z-10 shadow-[0_0_15px_#1DCD9F]"></div>
+          <div class="relative mb-14 md:mb-20 md:flex justify-start reveal-card">
+            <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2 md:pr-10">
-              <div class="bg-[#111] p-6 md:p-8 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#1DCD9F]/20 text-[#1DCD9F]">
+              <div class="manga-panel p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
                     Jan 2026 – Present
                   </span>
-                  <span class="text-xs theme-text-muted">
-                    <i class="fas fa-location-dot text-[#1DCD9F] mr-1"></i>Noida, India
+                  <span class="font-mono-jp text-xs text-muted">
+                    <i class="fas fa-location-dot text-accent mr-1"></i>Noida, India
                   </span>
                 </div>
-                <h3 class="text-xl md:text-2xl font-bold text-[#1DCD9F]">
-                  Associate MarTech Consultant
-                </h3>
-                <p class="text-sm font-semibold theme-text-sub mb-4">@ RightWave</p>
+                <div class="flex items-start justify-between gap-3 mb-1">
+                  <h3 class="font-tech text-2xl font-bold text-accent">
+                    Associate MarTech Consultant
+                  </h3>
+                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">現</span>
+                </div>
+                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
+                  Guild: RightWave
+                </p>
 
-                <ul class="space-y-2.5 text-sm theme-text-sub list-disc pl-5 mb-5">
+                <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
                   <li>
                     Managed end-to-end email campaigns in <strong>Adobe Marketo Engage</strong> and <strong>HubSpot</strong>, including campaign setup, scheduling, deployment, nurture journeys, and audience segmentation.
                   </li>
@@ -439,11 +510,11 @@
                 </ul>
 
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Adobe Marketo Engage</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">HubSpot</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Salesforce CRM</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Iterable</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">A/B Testing &amp; EPR/ETR</span>
+                  <span class="skill-chip">Adobe Marketo</span>
+                  <span class="skill-chip">HubSpot</span>
+                  <span class="skill-chip">Salesforce CRM</span>
+                  <span class="skill-chip">Iterable</span>
+                  <span class="skill-chip">EPR/ETR Reporting</span>
                 </div>
               </div>
             </div>
@@ -451,25 +522,30 @@
           </div>
 
           <!-- Role 2: HPCL (Right) -->
-          <div class="relative mb-16 md:mb-20 md:flex justify-end">
-            <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-6 z-10 shadow-[0_0_15px_#1DCD9F]"></div>
+          <div class="relative mb-14 md:mb-20 md:flex justify-end reveal-card">
+            <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2"></div>
             <div class="md:w-1/2 md:pl-10">
-              <div class="bg-[#111] p-6 md:p-8 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#1DCD9F]/20 text-[#1DCD9F]">
+              <div class="manga-panel p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#090b14]">
                     Jul 2025 – Oct 2025
                   </span>
-                  <span class="text-xs theme-text-muted">
-                    <i class="fas fa-location-dot text-[#1DCD9F] mr-1"></i>Delhi, India
+                  <span class="font-mono-jp text-xs text-muted">
+                    <i class="fas fa-location-dot text-accent mr-1"></i>Delhi, India
                   </span>
                 </div>
-                <h3 class="text-xl md:text-2xl font-bold text-[#1DCD9F]">
-                  Graduate Apprentice Trainee
-                </h3>
-                <p class="text-sm font-semibold theme-text-sub mb-4">@ HPCL (Hindustan Petroleum Corporation Ltd.)</p>
+                <div class="flex items-start justify-between gap-3 mb-1">
+                  <h3 class="font-tech text-2xl font-bold text-accent">
+                    Graduate Apprentice Trainee
+                  </h3>
+                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">済</span>
+                </div>
+                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
+                  Guild: HPCL (Hindustan Petroleum Corp. Ltd.)
+                </p>
 
-                <ul class="space-y-2.5 text-sm theme-text-sub list-disc pl-5 mb-5">
+                <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
                   <li>
                     Engineered automated workflows for the Legal Department using <strong>Microsoft SharePoint</strong> and <strong>Power Automate</strong>, streamlining internal case and document approvals.
                   </li>
@@ -479,34 +555,39 @@
                 </ul>
 
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Power Automate</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">SharePoint</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Workflow Automation</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Enterprise IT &amp; Networking</span>
+                  <span class="skill-chip">Power Automate</span>
+                  <span class="skill-chip">SharePoint</span>
+                  <span class="skill-chip">Workflow Automation</span>
+                  <span class="skill-chip">IT &amp; Networking</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Role 3: Itech Enterprises (Left) -->
-          <div class="relative mb-8 md:flex justify-start">
-            <div class="hidden md:block absolute w-4 h-4 bg-[#1DCD9F] rounded-full left-1/2 transform -translate-x-1/2 top-6 z-10 shadow-[0_0_15px_#1DCD9F]"></div>
+          <div class="relative mb-6 md:flex justify-start reveal-card">
+            <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2 md:pr-10">
-              <div class="bg-[#111] p-6 md:p-8 rounded-2xl border border-[#1DCD9F] shadow-lg journey-card">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#1DCD9F]/20 text-[#1DCD9F]">
+              <div class="manga-panel p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-gold)] text-[#090b14]">
                     Aug 2024 – Jan 2025
                   </span>
-                  <span class="text-xs theme-text-muted">
-                    <i class="fas fa-globe text-[#1DCD9F] mr-1"></i>Remote
+                  <span class="font-mono-jp text-xs text-muted">
+                    <i class="fas fa-globe text-accent mr-1"></i>Remote
                   </span>
                 </div>
-                <h3 class="text-xl md:text-2xl font-bold text-[#1DCD9F]">
-                  Software Developer Trainee
-                </h3>
-                <p class="text-sm font-semibold theme-text-sub mb-4">@ Itech Enterprises</p>
+                <div class="flex items-start justify-between gap-3 mb-1">
+                  <h3 class="font-tech text-2xl font-bold text-accent">
+                    Software Developer Trainee
+                  </h3>
+                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">済</span>
+                </div>
+                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
+                  Guild: Itech Enterprises
+                </p>
 
-                <ul class="space-y-2.5 text-sm theme-text-sub list-disc pl-5 mb-5">
+                <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
                   <li>
                     Conducted end-to-end testing and quality assurance using <strong>Playwright</strong> and <strong>Provar</strong> for automated patient appointment scheduling workflows.
                   </li>
@@ -516,11 +597,11 @@
                 </ul>
 
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">React.js</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">TypeScript</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Vite</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Playwright</span>
-                  <span class="text-xs px-2.5 py-1 rounded bg-[#1DCD9F]/10 text-[#1DCD9F] border border-[#1DCD9F]/30">Provar QA</span>
+                  <span class="skill-chip">React.js</span>
+                  <span class="skill-chip">TypeScript</span>
+                  <span class="skill-chip">Vite</span>
+                  <span class="skill-chip">Playwright</span>
+                  <span class="skill-chip">Provar QA</span>
                 </div>
               </div>
             </div>
@@ -532,148 +613,155 @@
 
     <!-- =====================================================================
          TECH STACK SECTION (#tech-stack)
-         Sticky Left Category Labels + 4-Column Grid with Real Icons
+         Chapter 03 — Sticky Category Labels + Skill Matrix
          ===================================================================== -->
     <section
       id="tech-stack"
-      class="theme-bg-primary py-24 px-6 relative overflow-hidden border-t border-gray-900"
+      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="max-w-7xl mx-auto">
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">技術能力</div>
+
+      <div class="relative z-10 max-w-7xl mx-auto">
         <div class="text-center mb-16">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            03 // CAPABILITIES &amp; PLATFORMS
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第03章 // ABILITY TREE</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl">
             Tech <span class="stroke-word">Stack</span>
           </h2>
         </div>
 
         <div class="flex flex-col gap-16">
           <!-- Category 1: MARTECH & CRM -->
-          <div class="flex md:flex-row flex-col gap-8 items-start" id="martech-stack">
-            <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-24">
-              <div class="category-label cursor-pointer hover:text-[#1DCD9F] transition tracking-wider">
+          <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
+            <div class="w-full md:w-1/5 md:sticky md:top-28">
+              <div class="font-tech text-lg font-bold tracking-wider uppercase text-accent">
                 MARTECH &amp; CRM
               </div>
+              <div class="font-jp text-xs text-muted mt-1">マーケティング自動化</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-bullseye text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">Adobe Marketo</span>
+                <i class="fas fa-bullseye text-accent text-xl"></i>
+                <span class="text-sm font-bold">Adobe Marketo</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <i class="fab fa-hubspot text-[#ff7a59] text-xl"></i>
-                <span class="text-base font-medium">HubSpot CRM</span>
+                <span class="text-sm font-bold">HubSpot CRM</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/salesforce/salesforce-original.svg" class="w-6 h-6" alt="Salesforce" />
-                <span class="text-base font-medium">Salesforce</span>
+                <span class="text-sm font-bold">Salesforce</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-paper-plane text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">Iterable</span>
+                <i class="fas fa-paper-plane text-cyan text-xl"></i>
+                <span class="text-sm font-bold">Iterable</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-filter text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">Lead Scoring</span>
+                <i class="fas fa-filter text-accent text-xl"></i>
+                <span class="text-sm font-bold">Lead Scoring</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-envelope-open-text text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">Nurture Flows</span>
+                <i class="fas fa-envelope-open-text text-cyan text-xl"></i>
+                <span class="text-sm font-bold">Nurture Flows</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-vial text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">A/B Testing</span>
+                <i class="fas fa-vial text-gold text-xl"></i>
+                <span class="text-sm font-bold">A/B Testing</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-chart-line text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">EPR / ETR Analytics</span>
+                <i class="fas fa-chart-line text-accent text-xl"></i>
+                <span class="text-sm font-bold">EPR / ETR Reports</span>
               </div>
             </div>
           </div>
 
-          <!-- Category 2: FRONTEND & LANGUAGES -->
-          <div class="flex md:flex-row flex-col gap-8 items-start" id="frontend-stack">
-            <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-24">
-              <div class="category-label cursor-pointer hover:text-[#1DCD9F] transition tracking-wider">
+          <!-- Category 2: LANGUAGES & DEV -->
+          <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
+            <div class="w-full md:w-1/5 md:sticky md:top-28">
+              <div class="font-tech text-lg font-bold tracking-wider uppercase text-cyan">
                 LANGUAGES &amp; DEV
               </div>
+              <div class="font-jp text-xs text-muted mt-1">開発言語・フレームワーク</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" class="w-6 h-6" alt="React" />
-                <span class="text-base font-medium">React.js</span>
+                <span class="text-sm font-bold">React.js</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" class="w-6 h-6" alt="TypeScript" />
-                <span class="text-base font-medium">TypeScript</span>
+                <span class="text-sm font-bold">TypeScript</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" class="w-6 h-6" alt="JavaScript" />
-                <span class="text-base font-medium">JavaScript</span>
+                <span class="text-sm font-bold">JavaScript</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" class="w-6 h-6" alt="Kotlin" />
-                <span class="text-base font-medium">Kotlin</span>
+                <span class="text-sm font-bold">Kotlin</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-original.svg" class="w-6 h-6 bg-white rounded p-0.5" alt="Solidity" />
-                <span class="text-base font-medium">Solidity</span>
+                <span class="text-sm font-bold">Solidity</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="w-6 h-6" alt="Python" />
-                <span class="text-base font-medium">Python</span>
+                <span class="text-sm font-bold">Python</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="w-6 h-6" alt="HTML5" />
-                <span class="text-base font-medium">HTML5</span>
+                <span class="text-sm font-bold">HTML5</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="w-6 h-6" alt="CSS3" />
-                <span class="text-base font-medium">CSS3 / Tailwind</span>
+                <span class="text-sm font-bold">CSS3 / Tailwind</span>
               </div>
             </div>
           </div>
 
           <!-- Category 3: AUTOMATION & QA -->
-          <div class="flex md:flex-row flex-col gap-8 items-start" id="automation-stack">
-            <div class="w-full md:w-1/5 text-gray-400 text-lg font-bold sticky top-24">
-              <div class="category-label cursor-pointer hover:text-[#1DCD9F] transition tracking-wider">
+          <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
+            <div class="w-full md:w-1/5 md:sticky md:top-28">
+              <div class="font-tech text-lg font-bold tracking-wider uppercase text-gold">
                 AUTOMATION &amp; QA
               </div>
+              <div class="font-jp text-xs text-muted mt-1">品質保証・自動化ツール</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" class="w-6 h-6" alt="Playwright" />
-                <span class="text-base font-medium">Playwright</span>
+                <span class="text-sm font-bold">Playwright</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-vial-circle-check text-[#1DCD9F] text-xl"></i>
-                <span class="text-base font-medium">Provar Testing</span>
+                <i class="fas fa-vial-circle-check text-accent text-xl"></i>
+                <span class="text-sm font-bold">Provar QA</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-bolt text-[#0066ff] text-xl"></i>
-                <span class="text-base font-medium">Power Automate</span>
+                <i class="fas fa-bolt text-cyan text-xl"></i>
+                <span class="text-sm font-bold">Power Automate</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-share-nodes text-[#038387] text-xl"></i>
-                <span class="text-base font-medium">SharePoint</span>
+                <i class="fas fa-share-nodes text-[#0ea5e9] text-xl"></i>
+                <span class="text-sm font-bold">SharePoint</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hardhat/hardhat-original.svg" class="w-6 h-6" alt="Hardhat" />
-                <span class="text-base font-medium">Hardhat &amp; Truffle</span>
+                <span class="text-sm font-bold">Hardhat / Truffle</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" class="w-6 h-6" alt="Firebase" />
-                <span class="text-base font-medium">Firebase</span>
+                <span class="text-sm font-bold">Firebase</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/Vite/Vite-original.svg" onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg'" class="w-6 h-6" alt="Vite" />
-                <span class="text-base font-medium">Vite</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" class="w-6 h-6" alt="Vite" />
+                <span class="text-sm font-bold">Vite</span>
               </div>
               <div class="tech-item flex items-center gap-3">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" class="w-6 h-6" alt="Git" />
-                <span class="text-base font-medium">Git &amp; GitHub</span>
+                <span class="text-sm font-bold">Git &amp; GitHub</span>
               </div>
             </div>
           </div>
@@ -683,294 +771,267 @@
 
     <!-- =====================================================================
          PROJECTS SECTION (#projects)
-         Modeled directly after https://abhijeetbhale.github.io/Portfolio/#projects
+         Chapter 04 — Anime Arc / Episode Key Visual Cards + Dossier Modal
          ===================================================================== -->
     <section
       id="projects"
-      class="relative theme-bg-primary py-24 px-6 overflow-hidden border-t border-gray-900"
+      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
     >
-      <!-- PARTICLES BACKGROUND -->
-      <div id="particles-projects" class="absolute top-0 left-0 w-full h-full z-0"></div>
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">主要作品</div>
 
-      <!-- ACTUAL PROJECT CONTENT -->
-      <div class="relative z-10">
-        <div class="max-w-6xl mx-auto text-center mb-14">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            04 // FEATURED WORK
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold mb-4">
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第04章 // FEATURED ARCS</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Featured <span class="stroke-word">Projects</span>
           </h2>
-          <p class="theme-text-muted text-lg">
-            Some of the mobile applications, Web3 platforms, and AI research projects I've built.
+          <p class="text-muted text-lg">
+            Key visual builds across Mobile Safety, Web3 Governance, and AI / NLP Research.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
-          <!-- PROJECT CARD 1: Yathartha Connect -->
-          <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300 flex flex-col">
-            <!-- Rich Visual Preview Header -->
-            <div class="w-full h-56 bg-gradient-to-br from-[#071a15] via-[#0d2f26] to-[#1DCD9F]/80 relative flex items-center justify-center p-6 overflow-hidden">
-              <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <div class="relative z-10 text-center text-white">
-                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#1DCD9F]/20 border border-[#1DCD9F] flex items-center justify-center shadow-lg">
-                  <i class="fas fa-location-crosshairs text-3xl text-[#1DCD9F]"></i>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-black/50 text-[#1DCD9F] border border-[#1DCD9F]/40">
-                  Android Safety App • Real-Time SOS
-                </span>
-              </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-9">
+          <!-- PROJECT 1: Yathartha Connect -->
+          <article class="project-card flex flex-col reveal-card">
+            <div class="project-card-banner h-52">
+              <img
+                src="assets/project-yathartha.jpg"
+                alt="Yathartha Connect Anime Key Visual"
+              />
+              <span class="project-ep-badge"><span>ARC 01 // ANDROID</span></span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-2xl font-bold mb-2 text-gray-900">Yathartha Connect</h3>
-                <p class="text-gray-700 text-sm leading-relaxed mb-4">
-                  A safety-focused Android mobile application engineered with real-time GPS location tracking, emergency SOS alerts, live route sharing via Google Maps API, and cloud synchronization powered by Firebase.
+                <h3 class="font-tech text-2xl font-bold mb-2">Yathartha Connect</h3>
+                <p class="text-sm text-sub leading-relaxed mb-4">
+                  Safety-focused Android app built with Kotlin featuring real-time GPS location tracking, SOS emergency alerts, Google Maps API integration, and Firebase cloud sync.
                 </p>
 
-                <!-- Tech Stack Badges -->
                 <div class="flex flex-wrap gap-2 mb-6">
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="Kotlin" class="w-4 h-4" />
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="Kotlin" class="w-3.5 h-3.5" />
                     Kotlin
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="Android" class="w-4 h-4" />
-                    Android SDK
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="Android" class="w-3.5 h-3.5" />
+                    Android
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="Firebase" class="w-4 h-4" />
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="Firebase" class="w-3.5 h-3.5" />
                     Firebase
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Google Maps API" class="w-4 h-4" />
-                    Google Maps API
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Maps API" class="w-3.5 h-3.5" />
+                    Maps API
                   </span>
                 </div>
               </div>
 
-              <!-- Project Links -->
-              <div class="flex gap-3 pt-2">
+              <div class="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  data-open-dossier="yathartha"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
+                >
+                  <i class="fas fa-book-open mr-1"></i> Dossier
+                </button>
                 <a
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="bg-[#1DCD9F] text-white font-semibold px-4 py-2 rounded hover:bg-[#17b890] transition-all text-sm flex items-center gap-1.5"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
-                  <i class="fas fa-arrow-up-right-from-square text-xs"></i>
-                  Overview
-                </a>
-                <a
-                  href="https://github.com/sahilihas"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bg-gray-800 text-white font-semibold px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm flex items-center gap-1.5"
-                >
-                  <i class="fab fa-github"></i>
-                  GitHub
+                  <i class="fab fa-github mr-1"></i> Code
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- PROJECT CARD 2: Q Samriddhi -->
-          <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300 flex flex-col">
-            <!-- Rich Visual Preview Header -->
-            <div class="w-full h-56 bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#1DCD9F]/70 relative flex items-center justify-center p-6 overflow-hidden">
-              <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <div class="relative z-10 text-center text-white">
-                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#1DCD9F]/20 border border-[#1DCD9F] flex items-center justify-center shadow-lg">
-                  <i class="fas fa-cubes text-3xl text-[#1DCD9F]"></i>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-black/50 text-[#1DCD9F] border border-[#1DCD9F]/40">
-                  Web3 Governance • Smart Contracts
-                </span>
-              </div>
+          <!-- PROJECT 2: Q Samriddhi -->
+          <article class="project-card flex flex-col reveal-card">
+            <div class="project-card-banner h-52">
+              <img
+                src="assets/project-qsamriddhi.jpg"
+                alt="Q Samriddhi Anime Key Visual"
+              />
+              <span class="project-ep-badge"><span>ARC 02 // WEB3</span></span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-2xl font-bold mb-2 text-gray-900">Q Samriddhi</h3>
-                <p class="text-gray-700 text-sm leading-relaxed mb-4">
-                  A decentralized blockchain governance platform built to transform the gaming industry by addressing centralization, asset transparency, and player-driven control through verifiable smart contracts.
+                <h3 class="font-tech text-2xl font-bold mb-2">Q Samriddhi</h3>
+                <p class="text-sm text-sub leading-relaxed mb-4">
+                  Blockchain governance platform built with Solidity, Truffle, and Hardhat to transform gaming by addressing centralization, transparency, and player-driven control.
                 </p>
 
-                <!-- Tech Stack Badges -->
                 <div class="flex flex-wrap gap-2 mb-6">
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-original.svg" alt="Solidity" class="w-4 h-4" />
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-original.svg" alt="Solidity" class="w-3.5 h-3.5 bg-white rounded-sm p-[1px]" />
                     Solidity
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hardhat/hardhat-original.svg" alt="Hardhat" class="w-4 h-4" />
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/hardhat/hardhat-original.svg" alt="Hardhat" class="w-3.5 h-3.5" />
                     Hardhat
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <i class="fas fa-link text-[#1DCD9F]"></i>
-                    Truffle Suite
+                  <span class="project-badge">
+                    <i class="fas fa-link text-cyan"></i>
+                    Truffle
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <i class="fab fa-ethereum text-indigo-600"></i>
-                    Blockchain
+                  <span class="project-badge">
+                    <i class="fab fa-ethereum text-accent"></i>
+                    Web3
                   </span>
                 </div>
               </div>
 
-              <!-- Project Links -->
-              <div class="flex gap-3 pt-2">
+              <div class="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  data-open-dossier="qsamriddhi"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
+                >
+                  <i class="fas fa-book-open mr-1"></i> Dossier
+                </button>
                 <a
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="bg-[#1DCD9F] text-white font-semibold px-4 py-2 rounded hover:bg-[#17b890] transition-all text-sm flex items-center gap-1.5"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
-                  <i class="fas fa-arrow-up-right-from-square text-xs"></i>
-                  Overview
-                </a>
-                <a
-                  href="https://github.com/sahilihas"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bg-gray-800 text-white font-semibold px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm flex items-center gap-1.5"
-                >
-                  <i class="fab fa-github"></i>
-                  GitHub
+                  <i class="fab fa-github mr-1"></i> Code
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
-          <!-- PROJECT CARD 3: Sentiment Analysis of Users on "X" -->
-          <div class="project-card bg-white text-black shadow-xl rounded-2xl overflow-hidden transform hover:scale-[1.02] transition-all duration-300 flex flex-col">
-            <!-- Rich Visual Preview Header -->
-            <div class="w-full h-56 bg-gradient-to-br from-[#111827] via-[#064e3b] to-[#1DCD9F]/80 relative flex items-center justify-center p-6 overflow-hidden">
-              <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <div class="relative z-10 text-center text-white">
-                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#1DCD9F]/20 border border-[#1DCD9F] flex items-center justify-center shadow-lg">
-                  <i class="fas fa-brain text-3xl text-[#1DCD9F]"></i>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono bg-black/50 text-[#1DCD9F] border border-[#1DCD9F]/40">
-                  Published Research • AI &amp; NLP
-                </span>
-              </div>
+          <!-- PROJECT 3: Sentiment Analysis of Users on "X" -->
+          <article class="project-card flex flex-col reveal-card">
+            <div class="project-card-banner h-52">
+              <img
+                src="assets/project-sentiment.jpg"
+                alt="Sentiment Analysis of Users on X Anime Key Visual"
+              />
+              <span class="project-ep-badge"><span>ARC 03 // AI &amp; NLP</span></span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-2xl font-bold mb-2 text-gray-900">
-                  Sentiment Analysis of Users on "X"
+                <h3 class="font-tech text-2xl font-bold mb-2">
+                  Sentiment Analysis on "X"
                 </h3>
-                <p class="text-gray-700 text-sm leading-relaxed mb-4">
-                  Published research paper in the college academic journal investigating real-world user emotions and polarity trends on "X" (formerly Twitter) using Artificial Intelligence and Natural Language Processing pipelines.
+                <p class="text-sm text-sub leading-relaxed mb-4">
+                  Published research paper in the college journal examining user emotions and sentiment polarity across "X" using Artificial Intelligence and Natural Language Processing.
                 </p>
 
-                <!-- Tech Stack Badges -->
                 <div class="flex flex-wrap gap-2 mb-6">
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="w-4 h-4" />
+                  <span class="project-badge">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="w-3.5 h-3.5" />
                     Python
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <i class="fas fa-microchip text-[#1DCD9F]"></i>
-                    NLP &amp; AI
+                  <span class="project-badge">
+                    <i class="fas fa-brain text-accent"></i>
+                    AI &amp; NLP
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <i class="fas fa-chart-pie text-emerald-600"></i>
-                    Sentiment Polarity
+                  <span class="project-badge">
+                    <i class="fas fa-chart-pie text-cyan"></i>
+                    Polarity
                   </span>
-                  <span class="flex items-center gap-1.5 bg-gray-100 text-gray-800 px-2.5 py-1 text-xs font-medium rounded">
-                    <i class="fas fa-book-open text-amber-600"></i>
-                    Journal Publication
+                  <span class="project-badge">
+                    <i class="fas fa-book-open text-gold"></i>
+                    Journal
                   </span>
                 </div>
               </div>
 
-              <!-- Project Links -->
-              <div class="flex gap-3 pt-2">
-                <a
-                  href="#contact"
-                  class="bg-[#1DCD9F] text-white font-semibold px-4 py-2 rounded hover:bg-[#17b890] transition-all text-sm flex items-center gap-1.5"
+              <div class="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  data-open-dossier="sentiment"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
                 >
-                  <i class="fas fa-file-lines text-xs"></i>
-                  Paper Details
-                </a>
+                  <i class="fas fa-book-open mr-1"></i> Dossier
+                </button>
                 <a
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="bg-gray-800 text-white font-semibold px-4 py-2 rounded hover:bg-gray-700 transition-all text-sm flex items-center gap-1.5"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
-                  <i class="fab fa-github"></i>
-                  GitHub
+                  <i class="fab fa-github mr-1"></i> Code
                 </a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
          EDUCATION SECTION (#education)
-         Strictly Dedicated Section for Academic Degrees
+         Chapter 05 — Strictly Separate Academic Degrees
          ===================================================================== -->
-    <section id="education" class="theme-bg-primary py-24 px-6 border-t border-gray-900">
-      <div class="max-w-6xl mx-auto">
+    <section
+      id="education"
+      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
+    >
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">学歴記録</div>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-14">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            05 // ACADEMIC BACKGROUND
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第05章 // ACADEMY</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl">
             My <span class="stroke-word">Education</span>
           </h2>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
-          <!-- Degree 1: B.Tech CSE -->
-          <div class="edu-card theme-card bg-[#111] p-8 rounded-2xl border border-[#1DCD9F] shadow-lg flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#1DCD9F]/20 text-[#1DCD9F]">
-                  2021 – 2024
-                </span>
-                <span class="px-3 py-1 text-xs font-bold rounded-full bg-[#1DCD9F] text-black">
-                  CGPA: 8.3 / 10
-                </span>
-              </div>
-              <h3 class="text-xl md:text-2xl font-bold text-[#1DCD9F] mb-2">
-                Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering
-              </h3>
-              <p class="text-base font-medium theme-text-sub mb-3">
-                <i class="fas fa-university text-[#1DCD9F] mr-2"></i>Delhi Technical Campus, India
-              </p>
-              <p class="text-sm theme-text-muted leading-relaxed">
-                Focused on Software Engineering, Data Structures &amp; Algorithms, Artificial Intelligence &amp; NLP Research, Android Development, and Blockchain Systems.
-              </p>
+          <div class="manga-panel p-8 reveal-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
+                2021 – 2024
+              </span>
+              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#090b14]">
+                CGPA: 8.3 / 10
+              </span>
             </div>
+            <h3 class="font-tech text-2xl font-bold text-accent mb-2">
+              B.Tech, Computer Science &amp; Engineering
+            </h3>
+            <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-3">
+              <i class="fas fa-university mr-1.5"></i>Delhi Technical Campus, India
+            </p>
+            <p class="text-sm text-sub leading-relaxed">
+              Focused on Software Engineering, Data Structures &amp; Algorithms, AI &amp; NLP Research, Native Android Development, and Blockchain Governance.
+            </p>
           </div>
 
-          <!-- Degree 2: Diploma in Computer Science -->
-          <div class="edu-card theme-card bg-[#111] p-8 rounded-2xl border border-[#1DCD9F] shadow-lg flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#1DCD9F]/20 text-[#1DCD9F]">
-                  2018 – 2021
-                </span>
-                <span class="px-3 py-1 text-xs font-bold rounded-full bg-[#1DCD9F] text-black">
-                  CGPA: 8.0 / 10
-                </span>
-              </div>
-              <h3 class="text-xl md:text-2xl font-bold text-[#1DCD9F] mb-2">
-                Diploma in Computer Science
-              </h3>
-              <p class="text-base font-medium theme-text-sub mb-3">
-                <i class="fas fa-graduation-cap text-[#1DCD9F] mr-2"></i>GB Pant Institute of Technology, India
-              </p>
-              <p class="text-sm theme-text-muted leading-relaxed">
-                Built strong foundations in Computer Networks, Database Management Systems, Object-Oriented Programming, and Web Technologies.
-              </p>
+          <div class="manga-panel p-8 reveal-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
+                2018 – 2021
+              </span>
+              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-gold)] text-[#090b14]">
+                CGPA: 8.0 / 10
+              </span>
             </div>
+            <h3 class="font-tech text-2xl font-bold text-accent mb-2">
+              Diploma in Computer Science
+            </h3>
+            <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-3">
+              <i class="fas fa-graduation-cap mr-1.5"></i>GB Pant Institute of Technology, India
+            </p>
+            <p class="text-sm text-sub leading-relaxed">
+              Established strong engineering fundamentals in Computer Networks, Database Management Systems, Object-Oriented Programming, and Web Development.
+            </p>
           </div>
         </div>
       </div>
@@ -978,77 +1039,94 @@
 
     <!-- =====================================================================
          CERTIFICATIONS SECTION (#certifications)
-         Dedicated Section for Harsh's 5 Credentials
+         Chapter 06 — Achievement Badges (5 Exact Credentials)
          ===================================================================== -->
-    <section id="certifications" class="theme-bg-primary py-24 px-6 border-t border-gray-900">
-      <div class="max-w-6xl mx-auto">
+    <section
+      id="certifications"
+      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+    >
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">認定資格</div>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-14">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            06 // LICENSES &amp; CREDENTIALS
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>第06章 // CREDENTIALS</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl">
             Verified <span class="stroke-word">Certifications</span>
           </h2>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Cert 1 -->
-          <div class="cert-card theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F]">
-            <div class="w-12 h-12 rounded-xl bg-[#1DCD9F]/15 text-[#1DCD9F] flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-shield-halved"></i>
+          <div class="manga-panel p-6 reveal-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-[var(--accent-primary)] text-white flex items-center justify-center text-xl border-2 border-[var(--ink-border-strong)] shadow-[3px_3px_0_var(--accent-secondary)]">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
             </div>
-            <h3 class="text-lg font-bold mb-1">Honeywell Cybersecurity Training</h3>
-            <p class="text-sm text-[#1DCD9F] font-medium mb-2">Palo Alto Networks</p>
-            <p class="text-xs theme-text-muted">
-              Enterprise network security, threat prevention, and cybersecurity architecture fundamentals.
+            <h3 class="font-tech text-lg font-bold mb-1">Honeywell Cybersecurity Training</h3>
+            <p class="font-mono-jp text-xs font-bold text-accent mb-2">Palo Alto</p>
+            <p class="text-xs text-sub">
+              Enterprise network defense, threat prevention, and cybersecurity fundamentals.
             </p>
           </div>
 
-          <!-- Cert 2 -->
-          <div class="cert-card theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F]">
-            <div class="w-12 h-12 rounded-xl bg-[#1DCD9F]/15 text-[#1DCD9F] flex items-center justify-center text-xl mb-4">
-              <i class="fab fa-android"></i>
+          <div class="manga-panel p-6 reveal-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+                <i class="fab fa-android"></i>
+              </div>
+              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
             </div>
-            <h3 class="text-lg font-bold mb-1">Android Development in Kotlin</h3>
-            <p class="text-sm text-[#1DCD9F] font-medium mb-2">Google Developers</p>
-            <p class="text-xs theme-text-muted">
-              Native Android app architecture, Kotlin coroutines, Jetpack components, and Material UI.
+            <h3 class="font-tech text-lg font-bold mb-1">Android Development in Kotlin</h3>
+            <p class="font-mono-jp text-xs font-bold text-cyan mb-2">Google Developers</p>
+            <p class="text-xs text-sub">
+              Native Android architecture, Kotlin coroutines, Jetpack components, and responsive UI.
             </p>
           </div>
 
-          <!-- Cert 3 -->
-          <div class="cert-card theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F]">
-            <div class="w-12 h-12 rounded-xl bg-[#1DCD9F]/15 text-[#1DCD9F] flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-cloud"></i>
+          <div class="manga-panel p-6 reveal-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-[var(--accent-gold)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
             </div>
-            <h3 class="text-lg font-bold mb-1">Introduction to Cloud Computing</h3>
-            <p class="text-sm text-[#1DCD9F] font-medium mb-2">IBM Cloud</p>
-            <p class="text-xs theme-text-muted">
-              Cloud infrastructure models (IaaS, PaaS, SaaS), virtualization, and cloud-native deployment.
+            <h3 class="font-tech text-lg font-bold mb-1">Introduction to Cloud Computing</h3>
+            <p class="font-mono-jp text-xs font-bold text-gold mb-2">IBM Cloud</p>
+            <p class="text-xs text-sub">
+              Cloud service models (IaaS, PaaS, SaaS), virtualization, and cloud-native architecture.
             </p>
           </div>
 
-          <!-- Cert 4 -->
-          <div class="cert-card theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F]">
-            <div class="w-12 h-12 rounded-xl bg-[#1DCD9F]/15 text-[#1DCD9F] flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-code-branch"></i>
+          <div class="manga-panel p-6 reveal-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-[var(--accent-primary)] text-white flex items-center justify-center text-xl border-2 border-[var(--ink-border-strong)] shadow-[3px_3px_0_var(--accent-secondary)]">
+                <i class="fas fa-code-branch"></i>
+              </div>
+              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
             </div>
-            <h3 class="text-lg font-bold mb-1">OpenSource Contribution</h3>
-            <p class="text-sm text-[#1DCD9F] font-medium mb-2">SSOC &amp; TSOC</p>
-            <p class="text-xs theme-text-muted">
-              Active open-source contributor recognized across Social Summer of Code &amp; The Script Foundation.
+            <h3 class="font-tech text-lg font-bold mb-1">OpenSource Contribution</h3>
+            <p class="font-mono-jp text-xs font-bold text-accent mb-2">SSOC and TSOC</p>
+            <p class="text-xs text-sub">
+              Collaborative software contributions recognized across open-source summer programs.
             </p>
           </div>
 
-          <!-- Cert 5 -->
-          <div class="cert-card theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F]">
-            <div class="w-12 h-12 rounded-xl bg-[#1DCD9F]/15 text-[#1DCD9F] flex items-center justify-center text-xl mb-4">
-              <i class="fas fa-handshake"></i>
+          <div class="manga-panel p-6 reveal-card">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+                <i class="fas fa-handshake"></i>
+              </div>
+              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
             </div>
-            <h3 class="text-lg font-bold mb-1">Life Skills Programme</h3>
-            <p class="text-sm text-[#1DCD9F] font-medium mb-2">Barclays</p>
-            <p class="text-xs theme-text-muted">
-              Corporate communication, agile problem-solving, leadership, and workplace readiness.
+            <h3 class="font-tech text-lg font-bold mb-1">Life Skills Programme</h3>
+            <p class="font-mono-jp text-xs font-bold text-cyan mb-2">Barclays</p>
+            <p class="text-xs text-sub">
+              Workplace leadership, agile problem-solving, and professional communication skills.
             </p>
           </div>
         </div>
@@ -1058,31 +1136,36 @@
     <!-- =====================================================================
          GITHUB ACTIVITY SECTION (#github-activity)
          ===================================================================== -->
-    <section id="github-activity" class="theme-bg-secondary py-20 px-6 border-t border-gray-900">
+    <section
+      id="github-activity"
+      class="section-surface-secondary halftone-bg-dense section-divider py-20 px-6"
+    >
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
-          <h2 class="section-heading text-3xl md:text-4xl font-bold mb-3">
+          <h2 class="section-heading text-3xl sm:text-4xl mb-2">
             GitHub <span class="stroke-word">Activity</span>
           </h2>
-          <p class="theme-text-muted">Live repository statistics for @sahilihas</p>
+          <p class="font-mono-jp text-xs text-muted uppercase tracking-widest">
+            LIVE SYNC // @SAHILIHAS
+          </p>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="theme-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all">
-            <div class="text-3xl font-bold text-[#1DCD9F] mb-1" id="githubRepos">10+</div>
-            <div class="text-sm theme-text-muted">Public Repositories</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="manga-panel p-6 text-center reveal-card">
+            <div class="font-display text-3xl text-accent mb-1" id="githubRepos">10+</div>
+            <div class="font-mono-jp text-xs text-muted">Public Repos</div>
           </div>
-          <div class="theme-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all">
-            <div class="text-3xl font-bold text-[#1DCD9F] mb-1" id="githubStars">5+</div>
-            <div class="text-sm theme-text-muted">Total Stars</div>
+          <div class="manga-panel p-6 text-center reveal-card">
+            <div class="font-display text-3xl text-cyan mb-1" id="githubStars">5+</div>
+            <div class="font-mono-jp text-xs text-muted">Total Stars</div>
           </div>
-          <div class="theme-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all">
-            <div class="text-3xl font-bold text-[#1DCD9F] mb-1" id="githubFollowers">10+</div>
-            <div class="text-sm theme-text-muted">Followers</div>
+          <div class="manga-panel p-6 text-center reveal-card">
+            <div class="font-display text-3xl text-gold mb-1" id="githubFollowers">10+</div>
+            <div class="font-mono-jp text-xs text-muted">Followers</div>
           </div>
-          <div class="theme-card bg-[#111] p-6 rounded-2xl text-center border border-gray-800 hover:border-[#1DCD9F] transition-all">
-            <div class="text-3xl font-bold text-[#1DCD9F] mb-1">2026</div>
-            <div class="text-sm theme-text-muted">Active Contributor</div>
+          <div class="manga-panel p-6 text-center reveal-card">
+            <div class="font-display text-3xl text-accent mb-1">2026</div>
+            <div class="font-mono-jp text-xs text-muted">Active Season</div>
           </div>
         </div>
       </div>
@@ -1090,154 +1173,218 @@
 
     <!-- =====================================================================
          CONTACT SECTION (#contact)
+         Chapter 07 — Final Episode Contact Panel & Footer
          ===================================================================== -->
-    <section id="contact" class="theme-bg-primary py-24 px-6 border-t border-gray-900">
-      <div class="max-w-5xl mx-auto">
+    <section
+      id="contact"
+      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+    >
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">連絡窓口</div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
         <div class="text-center mb-14">
-          <p class="text-sm font-mono uppercase tracking-widest text-[#1DCD9F] mb-2">
-            07 // GET IN TOUCH
-          </p>
-          <h2 class="section-heading text-3xl md:text-5xl font-bold mb-4">
+          <div class="inline-flex items-center gap-3 mb-3">
+            <span class="manga-tag">
+              <span>最終章 // NEXT EPISODE</span>
+            </span>
+          </div>
+          <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Let's <span class="stroke-word">Connect</span>
           </h2>
-          <p class="theme-text-muted text-lg">
-            Open to MarTech Consulting, Marketing Automation, and Software Engineering opportunities.
+          <p class="text-muted text-lg">
+            Open to MarTech Consulting, Marketing Automation, and Software Engineering missions.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-12 gap-10 items-start mb-16">
-          <!-- Direct Contact Info -->
-          <div class="md:col-span-5 space-y-5">
-            <div class="theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F] transition">
-              <div class="text-xs font-mono text-[#1DCD9F] uppercase mb-1">Email</div>
-              <a href="mailto:harsh21tripathi@gmail.com" class="text-lg font-semibold hover:text-[#1DCD9F] transition break-all">
+        <div class="grid md:grid-cols-12 gap-8 items-start mb-16">
+          <div class="md:col-span-5 space-y-5 reveal-card">
+            <div class="manga-panel p-6">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono-jp text-xs font-bold text-accent uppercase">Direct Mail</span>
+                <button
+                  type="button"
+                  id="copyEmailBtn"
+                  class="font-mono-jp text-[11px] font-bold px-2.5 py-1 border border-[var(--ink-border)] hover:bg-[var(--accent-primary)] hover:text-white transition cursor-pointer"
+                >
+                  <i class="far fa-copy mr-1"></i>Copy
+                </button>
+              </div>
+              <a
+                href="mailto:harsh21tripathi@gmail.com"
+                class="font-tech text-lg font-bold hover:text-accent transition break-all"
+              >
                 harsh21tripathi@gmail.com
               </a>
             </div>
 
-            <div class="theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F] transition">
-              <div class="text-xs font-mono text-[#1DCD9F] uppercase mb-1">Phone</div>
-              <a href="tel:+917982163076" class="text-lg font-semibold hover:text-[#1DCD9F] transition">
+            <div class="manga-panel p-6">
+              <div class="font-mono-jp text-xs font-bold text-cyan uppercase mb-1">Hotline</div>
+              <a href="tel:+917982163076" class="font-tech text-lg font-bold hover:text-cyan transition">
                 +91-7982163076
               </a>
             </div>
 
-            <div class="theme-card bg-[#111] p-6 rounded-2xl border border-gray-800 hover:border-[#1DCD9F] transition">
-              <div class="text-xs font-mono text-[#1DCD9F] uppercase mb-1">Location</div>
-              <p class="text-lg font-semibold">New Delhi / Noida, India</p>
+            <div class="manga-panel p-6">
+              <div class="font-mono-jp text-xs font-bold text-gold uppercase mb-1">Base Location</div>
+              <p class="font-tech text-lg font-bold">New Delhi / Noida, India</p>
             </div>
           </div>
 
-          <!-- Interactive Contact Form -->
-          <div class="md:col-span-7">
-            <form id="contactForm" class="contact-form theme-card bg-[#111] p-8 rounded-2xl border border-gray-800 space-y-5">
+          <div class="md:col-span-7 reveal-card">
+            <form id="contactForm" class="contact-form manga-panel p-7 sm:p-8 space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label class="block text-xs font-mono uppercase text-[#1DCD9F] mb-2" for="senderName">Your Name</label>
+                  <label class="block font-mono-jp text-xs font-bold uppercase text-accent mb-2" for="senderName">
+                    Your Name
+                  </label>
                   <input
                     type="text"
                     id="senderName"
                     required
-                    placeholder="John Doe"
-                    class="w-full px-4 py-3 rounded-lg bg-black/50 border border-gray-700 text-white placeholder-gray-500"
+                    placeholder="Naruto Uzumaki"
+                    class="w-full px-4 py-3"
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-mono uppercase text-[#1DCD9F] mb-2" for="senderEmail">Your Email</label>
+                  <label class="block font-mono-jp text-xs font-bold uppercase text-cyan mb-2" for="senderEmail">
+                    Your Email
+                  </label>
                   <input
                     type="email"
                     id="senderEmail"
                     required
-                    placeholder="john@company.com"
-                    class="w-full px-4 py-3 rounded-lg bg-black/50 border border-gray-700 text-white placeholder-gray-500"
+                    placeholder="you@company.com"
+                    class="w-full px-4 py-3"
                   />
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-mono uppercase text-[#1DCD9F] mb-2" for="senderSubject">Subject</label>
+                <label class="block font-mono-jp text-xs font-bold uppercase text-gold mb-2" for="senderSubject">
+                  Mission Subject
+                </label>
                 <input
                   type="text"
                   id="senderSubject"
                   required
-                  placeholder="MarTech / Engineering Opportunity"
-                  class="w-full px-4 py-3 rounded-lg bg-black/50 border border-gray-700 text-white placeholder-gray-500"
+                  placeholder="MarTech / Software Opportunity"
+                  class="w-full px-4 py-3"
                 />
               </div>
 
               <div>
-                <label class="block text-xs font-mono uppercase text-[#1DCD9F] mb-2" for="senderMessage">Message</label>
+                <label class="block font-mono-jp text-xs font-bold uppercase text-accent mb-2" for="senderMessage">
+                  Dispatch Message
+                </label>
                 <textarea
                   id="senderMessage"
                   rows="4"
                   required
-                  placeholder="Hi Harsh, I'd love to connect regarding..."
-                  class="w-full px-4 py-3 rounded-lg bg-black/50 border border-gray-700 text-white placeholder-gray-500"
+                  placeholder="Hi Harsh, let's build something unforgettable..."
+                  class="w-full px-4 py-3"
                 ></textarea>
               </div>
 
-              <button
-                type="submit"
-                class="w-full bg-[#1DCD9F] text-black py-3.5 px-6 rounded-lg font-bold hover:bg-[#17b890] transition-all duration-300 transform hover:scale-[1.01]"
-              >
-                Send Message via Email
+              <button type="submit" class="w-full anime-btn-primary justify-center">
+                <span>
+                  <i class="fas fa-paper-plane text-xs"></i>
+                  <span>Send Dispatch via Email</span>
+                </span>
               </button>
             </form>
           </div>
         </div>
 
-        <!-- Reference-Style Footer Callout -->
-        <div class="text-center flex flex-col items-center gap-5 pt-8 border-t border-gray-900">
-          <p class="theme-text-muted text-lg">Let's connect and build something amazing!</p>
-          <a href="mailto:harsh21tripathi@gmail.com" class="hover:text-[#1DCD9F] transition">
-            <h3 class="text-2xl sm:text-4xl font-bold break-all">harsh21tripathi@gmail.com</h3>
-          </a>
-
+        <!-- Manga Ending Footer -->
+        <footer class="text-center flex flex-col items-center gap-4 pt-10 border-t-2 border-[var(--border-subtle)]">
+          <div class="font-display text-2xl sm:text-3xl tracking-wider">
+            つづく <span class="text-accent">//</span> TO BE CONTINUED
+          </div>
           <a
             href="https://github.com/sahilihas/Harsh-Tripathi-Portfolio"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111] border border-gray-800 hover:border-[#1DCD9F] text-white text-sm font-medium transition"
+            class="anime-btn-outline !py-2.5 !px-5 !text-xs"
           >
-            <i class="fab fa-github text-base"></i>
-            <span>Star on GitHub</span>
-            <i class="fas fa-star text-yellow-400 text-xs ml-1"></i>
+            <span>
+              <i class="fab fa-github text-sm"></i>
+              <span>Star Repository</span>
+              <i class="fas fa-star text-gold text-xs"></i>
+            </span>
           </a>
-
-          <p class="text-xs theme-text-muted pt-4">
-            &copy; 2026 Harsh Tripathi. Crafted with clean modular code.
+          <p class="font-mono-jp text-xs text-muted pt-2">
+            &copy; 2026 Harsh Tripathi (ハルシュ・トリパティ) — All Rights Reserved.
           </p>
-        </div>
+        </footer>
       </div>
     </section>
+
+    <!-- Project Dossier Modal -->
+    <div id="dossierModal" class="dossier-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="dossier-modal">
+        <div class="relative h-52 overflow-hidden border-b-2 border-[var(--accent-primary)]">
+          <img id="modalBanner" src="" alt="" class="w-full h-full object-cover" />
+          <button
+            id="modalCloseBtn"
+            type="button"
+            aria-label="Close dossier modal"
+            class="absolute top-3 right-3 w-9 h-9 bg-[#090b14] text-white border-2 border-[#00e5ff] flex items-center justify-center hover:bg-[#ff3366] transition cursor-pointer"
+          >
+            <i class="fas fa-xmark"></i>
+          </button>
+          <span id="modalArc" class="project-ep-badge"></span>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-4">
+          <div>
+            <h3 id="modalTitle" class="font-tech text-2xl sm:text-3xl font-bold"></h3>
+            <p id="modalSubtitle" class="font-mono-jp text-xs text-cyan uppercase tracking-wider mt-1"></p>
+          </div>
+          <p id="modalDesc" class="text-sm text-sub leading-relaxed"></p>
+          <div>
+            <h4 class="font-mono-jp text-xs font-bold uppercase text-accent mb-2">Key Highlights</h4>
+            <ul id="modalHighlights" class="space-y-1.5"></ul>
+          </div>
+          <div id="modalStack" class="flex flex-wrap gap-2 pt-1"></div>
+          <div class="pt-3 flex justify-end gap-3">
+            <a
+              id="modalGithub"
+              href="https://github.com/sahilihas"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="anime-btn-primary !py-2.5 !px-5 !text-xs"
+            >
+              <span>
+                <i class="fab fa-github"></i>
+                <span>View on GitHub</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Fixed Left-Side Vertical Email -->
     <a
       href="mailto:harsh21tripathi@gmail.com?subject=Let's Connect&body=Hi Harsh,%0D%0A%0D%0AI wanted to get in touch with you..."
       class="fixed-email"
-      title="Mail Harsh Tripathi"
+      title="Email Harsh Tripathi"
     >
       harsh21tripathi@gmail.com
     </a>
 
     <!-- Back to Top Button -->
-    <div class="wrapper">
+    <div class="back2top-wrap">
       <button class="back2top-button" id="backToTop" aria-label="Back to Top">
-        <svg class="svgIcon" viewBox="0 0 384 512">
-          <path
-            d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"
-          />
-        </svg>
-        <span class="button-label">Back to Top</span>
+        <i class="fas fa-arrow-up text-sm"></i>
       </button>
     </div>
 
-    <!-- External Animation Libraries (GSAP + ScrollTrigger + Particles.js) -->
+    <!-- GSAP + ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
-    <!-- Main Script -->
+    <!-- Portfolio Script -->
     <script src="js/main.js"></script>
   </body>
 </html>

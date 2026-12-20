@@ -1,32 +1,22 @@
-# Harsh Tripathi — Portfolio
+# Harsh Tripathi | ハルシュ・トリパティ — Anime Portfolio
 
-Professional minimalist compartmentalised portfolio for **Harsh Tripathi** (Associate MarTech Consultant at RightWave & Software Engineer).
+Anime & Manga editorial portfolio for **Harsh Tripathi** (Associate MarTech Consultant at RightWave & Computer Science Engineer).
 
-## ✨ Key Features
+## ✨ Highlights
 
-- **Compartmentalised Bento Architecture**: Structured modular panels for Overview, Career & Academic Timeline, Interactive Competencies Matrix, Selected Projects, Credentials, and Direct Contact.
-- **Nordic Slate & Indigo-Teal Design System**: Soft cool-slate (`#F1F5F9`) light theme and Deep Midnight Navy (`#0B1120`) dark theme with persistent `localStorage` state.
-- **Interactive Command Palette (`⌘K` / `Ctrl+K`)**: Keyboard-accessible quick actions to navigate sections, copy email, download resume, and toggle themes.
-- **Interactive Competency Context Inspector**: Hover or click any of the 30+ technical skills to inspect real-world production usage.
-- **Role Focus Lens Switcher**: Switch between *MarTech & CRM*, *Software & QA*, and *Workflows & API* perspectives.
-- **Project Architecture Case-Study Modal**: Detailed specification modals for *Yathartha Connect*, *Q Samriddhi*, and *Sentiment Analysis on "X"*.
-- **Live New Delhi Clock (`IST`) & One-Click Copy**: Real-time `UTC+5:30` clock and instant clipboard copy with toast notifications.
+- **Bespoke Anime Artwork**: Custom Makoto Shinkai / Ufotable-inspired Neo-Tokyo × New Delhi twilight hero backdrop, Harsh Tripathi anime character portrait, and 3 key-visual project banners.
+- **Dual Themes**:
+  - **Shibuya Night (Dark Mode)**: Deep midnight indigo, Sakura Crimson (`#ff3366`), Electric Cyan (`#00e5ff`), and Imperial Gold (`#ffb703`).
+  - **Manga Paper (Light Mode)**: Warm tankobon paper (`#f7f3ea`), bold sumi ink borders, comic offset shadows, and vermilion Hanko seal accents.
+- **Anime UI Craft**: Episode cut-in loader, drifting sakura petals canvas (with navbar toggle), skewed manga tags, Hanko seal stamps, vertical Japanese chapter markers, outline-stroke neon hover heading (`HARSH` solid / `TRIPATHI` outlined), and katana scroll energy gauge.
+- **Interactive Features**:
+  - **Anime / Real Portrait Switcher** in About Me (`harsh-anime-avatar.jpg` ↔ `mynew pic.jpg`).
+  - **Project Dossier Modals** for *Yathartha Connect*, *Q Samriddhi*, and *Sentiment Analysis of Users on "X"*.
+  - **Live GitHub Stats** for `@sahilihas`, one-click email copy, and working email dispatch form.
+- **Dedicated Separated Sections**: About, Work Experience, Tech Stack, Featured Projects, Education, Certifications, GitHub Activity, and Contact.
 
-## 📂 Project Structure
+## 🔗 Live Site
 
-```text
-├── index.html                        # Main semantic HTML & modals
-├── css/
-│   └── style.css                     # Nordic Slate & Indigo-Teal design tokens & layout
-├── js/
-│   └── main.js                       # Command palette, inspector, clock & theme engine
-└── assets/
-    ├── harsh-profile.jpg             # Profile portrait
-    └── Harsh_Tripathi_Resume.docx    # Downloadable resume
-```
-
-## 🔗 Connect
-
+- **Portfolio**: [https://sahilihas.github.io/Harsh-Tripathi-Portfolio/](https://sahilihas.github.io/Harsh-Tripathi-Portfolio/)
 - **LinkedIn**: [Harsh Tripathi](https://www.linkedin.com/in/harsh-tripathi-997251239/)
 - **GitHub**: [@sahilihas](https://www.github.com/sahilihas)
-- **Email**: `harsh21tripathi@gmail.com`

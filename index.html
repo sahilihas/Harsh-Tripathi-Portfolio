@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Harsh Tripathi | ハルシュ・トリパティ — MarTech &amp; Engineering Portfolio</title>
+    <title>Harsh Tripathi | 進撃の記録 — Scout Regiment Portfolio</title>
     <meta
       name="description"
-      content="Anime-styled portfolio of Harsh Tripathi — Associate MarTech Consultant at RightWave & Computer Science Engineer specializing in Adobe Marketo Engage, HubSpot, Salesforce CRM, Power Automate, React.js, and QA Automation."
+      content="Attack on Titan inspired portfolio of Harsh Tripathi — Associate MarTech Consultant at RightWave & Computer Science Engineer specializing in Adobe Marketo Engage, HubSpot, Salesforce CRM, Power Automate, React.js, and QA Automation."
     />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Dela Gothic One, Chakra Petch, Noto Sans JP, Plus Jakarta Sans, Space Mono -->
+    <!-- Google Fonts: Cinzel, Oswald, Noto Serif JP, Plus Jakarta Sans, Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Noto+Serif+JP:wght@500;700;900&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -31,21 +31,22 @@
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
 
-    <!-- Custom Anime / Manga Styles -->
+    <!-- Custom Attack on Titan Styles -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body class="section-surface-primary">
-    <!-- Ambient Drifting Sakura Petals Layer -->
-    <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+    <!-- Ambient Rising Embers & Ash Layer -->
+    <canvas id="embers-canvas" aria-hidden="true"></canvas>
 
     <!-- =====================================================================
-         ANIME EPISODE CUT-IN LOADER (#loading)
+         AOT TITAN-LIGHTNING & BLADE-SLASH LOADER (#loading)
          ===================================================================== -->
     <div id="loading" class="fixed inset-0 flex flex-col items-center justify-center px-6">
-      <div class="loader-slash"></div>
+      <div class="loader-lightning"></div>
+      <div class="loader-blade-slash"></div>
       <div class="relative z-10 flex flex-col items-center text-center">
-        <span class="loading-ep">第01話 // PORTFOLIO OPENING</span>
+        <span class="loading-ep">壁外調査 // SHINZOU WO SASAGEYO</span>
         <div class="loading-text flex space-x-2 sm:space-x-4">
           <span>H</span>
           <span>A</span>
@@ -60,54 +61,60 @@
     </div>
 
     <!-- =====================================================================
-         RIGHT-SIDE VERTICAL KATANA SCROLL GAUGE
+         RIGHT-SIDE ODM GAS / SCROLL PROGRESS GAUGE
          ===================================================================== -->
-    <div id="scroll-bar" title="Click to jump along the page">
+    <div id="scroll-bar" title="Click to jump along dossier">
       <div id="scroll-indicator"></div>
     </div>
 
     <!-- =====================================================================
-         TOP NAVIGATION BAR (SAKURA TOGGLE + DARK/LIGHT MODE SWITCH)
+         TOP NAVIGATION BAR (EMBER TOGGLE + NIGHT RECON / PARCHMENT SWITCH)
          ===================================================================== -->
     <header class="site-navbar">
       <div class="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-4">
         <a href="#hero" class="flex items-center gap-3 group">
-          <span class="hanko-seal" aria-hidden="true">印</span>
+          <span class="nav-crest" aria-hidden="true">
+            <!-- Original minimal twin-wing scouting emblem SVG -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M12 4L4 9l3.5 1.8L5.5 14l4-.5L12 19" fill="rgba(239,233,220,0.9)" />
+              <path d="M12 4l8 5-3.5 1.8L18.5 14l-4-.5L12 19" fill="rgba(232,176,89,0.9)" />
+            </svg>
+          </span>
           <div>
             <span class="nav-brand text-lg sm:text-xl leading-none block">
-              HARSH<span class="text-accent">.</span>
+              HARSH<span class="text-gold">.</span>
             </span>
-            <span class="nav-brand-jp">ハルシュ・トリパティ</span>
+            <span class="nav-brand-jp">調査兵団 // 進撃の記録</span>
           </div>
         </a>
 
         <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
-          <a href="#about" class="nav-link">About</a>
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#tech-stack" class="nav-link">Tech Stack</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#education" class="nav-link">Education</a>
-          <a href="#certifications" class="nav-link">Certs</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#about" class="nav-link">Personnel</a>
+          <a href="#experience" class="nav-link">Expeditions</a>
+          <a href="#tech-stack" class="nav-link">Arsenal</a>
+          <a href="#projects" class="nav-link">Operations</a>
+          <a href="#education" class="nav-link">Training</a>
+          <a href="#certifications" class="nav-link">Honors</a>
+          <a href="#contact" class="nav-link">Signal</a>
         </nav>
 
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- Sakura Petals Toggle -->
+          <!-- Floating Embers Toggle -->
           <button
-            id="petalToggle"
-            class="nav-icon-btn active-petals"
-            aria-label="Toggle drifting sakura petals"
-            title="Pause Sakura Petals"
+            id="emberToggle"
+            class="nav-icon-btn active-embers"
+            aria-label="Toggle floating embers"
+            title="Pause Floating Embers"
           >
-            <i class="fas fa-fan text-sm"></i>
+            <i class="fas fa-fire text-sm"></i>
           </button>
 
-          <!-- Dark ("Shibuya Night") / Light ("Manga Paper") Theme Switch -->
+          <!-- Dark ("Night Recon") / Light ("Paradis Parchment") Switch -->
           <button
             id="themeToggle"
             class="nav-icon-btn"
-            aria-label="Toggle Shibuya Night or Manga Paper theme"
-            title="Switch to Manga Paper (Light Mode)"
+            aria-label="Toggle Night Recon or Paradis Parchment theme"
+            title="Switch to Paradis Parchment (Light Mode)"
           >
             <i id="themeIcon" class="fas fa-sun text-sm"></i>
           </button>
@@ -115,12 +122,10 @@
           <a
             href="assets/Harsh_Tripathi_Resume.docx"
             download="Harsh_Tripathi_Resume.docx"
-            class="hidden sm:inline-flex nav-cv-btn text-xs"
+            class="hidden sm:inline-flex items-center gap-2 nav-cv-btn text-xs"
           >
-            <span>
-              <i class="fas fa-download text-[11px]"></i>
-              <span>Resume</span>
-            </span>
+            <i class="fas fa-file-arrow-down text-[11px]"></i>
+            <span>Dossier</span>
           </a>
 
           <!-- Mobile Menu Button -->
@@ -139,51 +144,48 @@
         id="mobileMenu"
         class="hidden lg:hidden section-surface-secondary border-t-2 border-[var(--ink-border)] px-6 py-4 flex flex-col gap-3"
       >
-        <a href="#about" class="nav-link py-1">About // プロフィール</a>
-        <a href="#experience" class="nav-link py-1">Experience // 職務経歴</a>
-        <a href="#tech-stack" class="nav-link py-1">Tech Stack // 技術スタック</a>
-        <a href="#projects" class="nav-link py-1">Projects // 作品集</a>
-        <a href="#education" class="nav-link py-1">Education // 学歴</a>
-        <a href="#certifications" class="nav-link py-1">Certifications // 認定資格</a>
-        <a href="#contact" class="nav-link py-1">Contact // 連絡先</a>
+        <a href="#about" class="nav-link py-1">Personnel // 兵士プロフィール</a>
+        <a href="#experience" class="nav-link py-1">Expeditions // 壁外調査記録</a>
+        <a href="#tech-stack" class="nav-link py-1">Arsenal // 立体機動装備</a>
+        <a href="#projects" class="nav-link py-1">Operations // 極秘作戦</a>
+        <a href="#education" class="nav-link py-1">Training // 訓練兵団</a>
+        <a href="#certifications" class="nav-link py-1">Honors // 勲章記録</a>
+        <a href="#contact" class="nav-link py-1">Signal // 通信窓口</a>
       </div>
     </header>
 
     <!-- =====================================================================
          HERO SECTION (#hero)
-         Makoto Shinkai Twilight Backdrop + Outline-Stroke Name + Character Dossier
+         Towering Wall Backdrop + Outline-Stroke Heading + Scout Dossier Card
          ===================================================================== -->
     <section id="hero">
       <div class="hero-bg-image" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-speedlines" aria-hidden="true"></div>
       <div class="hero-bottom-fade" aria-hidden="true"></div>
 
       <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Column -->
         <div class="hero-left lg:col-span-7 space-y-5 text-left">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="manga-tag">
-              <span>
-                <i class="fas fa-bolt text-xs"></i>
-                Associate MarTech Consultant @RightWave
-              </span>
+            <span class="scout-tag">
+              <i class="fas fa-feather-pointed text-xs"></i>
+              Associate MarTech Consultant @RightWave
             </span>
-            <span class="manga-tag manga-tag-alt">
-              <span>東京 × 新デリー</span>
+            <span class="scout-tag scout-tag-gold">
+              調査兵団 // NEW DELHI
             </span>
           </div>
 
           <div class="pt-1">
-            <p class="font-mono-jp text-xs sm:text-sm tracking-[0.26em] text-cyan uppercase mb-1">
-              ハルシュ・トリパティ // NEW DELHI, INDIA
+            <p class="font-mono-tac text-xs sm:text-sm tracking-[0.26em] text-gold uppercase mb-1.5">
+              ハルシュ・トリパティ // BEYOND THE WALLS
             </p>
             <h1 class="sr-only">Harsh Tripathi</h1>
             <button
               type="button"
               class="hero-name-btn"
               onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})"
-              title="Explore Harsh Tripathi's Story"
+              title="Open Personnel File"
             >
               <span class="actual-text">
                 <span class="solid-part">HARSH</span><br class="sm:hidden" />
@@ -196,104 +198,100 @@
           </div>
 
           <p class="text-base md:text-lg text-sub max-w-2xl leading-relaxed font-medium">
-            Architecting <span class="text-accent font-bold">MarTech Automation</span> &amp;
-            <span class="text-cyan font-bold">Software Systems</span> — orchestrating enterprise email campaigns, lead scoring, and CRM pipelines across
-            <strong>Adobe Marketo Engage</strong>, <strong>HubSpot</strong>, <strong>Salesforce</strong>, and <strong>Iterable</strong>, powered by foundations in
+            Navigating <span class="text-gold font-bold">MarTech Campaigns</span> &amp;
+            <span class="text-emerald-scout font-bold">Engineering Systems</span> beyond the walls — orchestrating automated email ecosystems, lead scoring, and CRM pipelines across
+            <strong>Adobe Marketo Engage</strong>, <strong>HubSpot</strong>, <strong>Salesforce</strong>, and <strong>Iterable</strong>, backed by battle-tested skill in
             <strong>Power Automate</strong>, <strong>React.js</strong>, and <strong>Playwright QA</strong>.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-3">
-            <a href="#contact" class="anime-btn-primary">
-              <span>
-                <span>Start Mission</span>
-                <i class="fas fa-arrow-right text-xs"></i>
-              </span>
+            <a href="#contact" class="aot-btn-primary">
+              <span>Fire Signal Flare</span>
+              <i class="fas fa-arrow-right text-xs"></i>
             </a>
-            <a href="#projects" class="anime-btn-outline">
-              <span>
-                <span>View Arcs &amp; Projects</span>
-              </span>
+            <a href="#projects" class="aot-btn-outline">
+              <span>View Operation Archives</span>
             </a>
           </div>
         </div>
 
-        <!-- Right Column: Anime Character Status Dossier -->
+        <!-- Right Column: Scout Regiment Personnel Dossier Card -->
         <div class="hero-right lg:col-span-5">
-          <div class="manga-panel anime-chamfer p-6 sm:p-7 backdrop-blur-md">
+          <div class="dossier-panel p-6 sm:p-7 backdrop-blur-md">
             <div class="flex items-start justify-between gap-4 border-b-2 border-[var(--border-subtle)] pb-4 mb-5">
               <div class="flex items-center gap-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-[var(--accent-primary)] shrink-0 shadow-[3px_3px_0_var(--accent-secondary)]">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 overflow-hidden border-2 border-[var(--accent-secondary)] shrink-0 shadow-[3px_3px_0_var(--accent-primary)]">
                   <img
-                    src="assets/harsh-anime-avatar.jpg"
-                    alt="Harsh Tripathi Anime Avatar"
+                    src="assets/harsh-aot-avatar.jpg"
+                    alt="Harsh Tripathi Scout Regiment Portrait"
                     class="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div>
-                  <span class="font-mono-jp text-[11px] font-bold tracking-widest text-cyan uppercase">
-                    PLAYER DOSSIER // 履歴書
+                  <span class="font-mono-tac text-[11px] font-bold tracking-widest text-gold uppercase">
+                    SCOUT FILE // 兵士記録
                   </span>
-                  <h2 class="font-display text-lg sm:text-xl leading-tight">
+                  <h2 class="font-epic text-lg sm:text-xl leading-tight">
                     Harsh Tripathi
                   </h2>
-                  <p class="font-tech text-xs font-bold text-accent uppercase tracking-wider mt-0.5">
-                    Class: MarTech Strategist &amp; Dev
+                  <p class="font-display text-xs font-semibold text-emerald-scout uppercase tracking-[0.12em] mt-0.5">
+                    Division: MarTech &amp; Engineering
                   </p>
                 </div>
               </div>
-              <span class="hanko-seal" aria-hidden="true">勝</span>
+              <span class="aot-seal" aria-hidden="true">翼</span>
             </div>
 
-            <!-- RPG Stat Bars mapped to real skills -->
+            <!-- Tactical Capability Gauges -->
             <div class="space-y-3.5 mb-5">
               <div>
-                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                <div class="flex justify-between font-mono-tac text-xs font-bold mb-1">
                   <span>MARTECH &amp; CRM OPS</span>
-                  <span class="text-accent">MARKETO / HUBSPOT</span>
+                  <span class="text-gold">MARKETO / HUBSPOT</span>
                 </div>
-                <div class="status-bar-track">
-                  <div class="status-bar-fill status-bar-crimson" style="width: 94%"></div>
+                <div class="stat-track">
+                  <div class="stat-fill stat-fill-emerald" style="width: 94%"></div>
                 </div>
               </div>
 
               <div>
-                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                <div class="flex justify-between font-mono-tac text-xs font-bold mb-1">
                   <span>AUTOMATION &amp; QA</span>
-                  <span class="text-cyan">POWER / PLAYWRIGHT</span>
+                  <span class="text-emerald-scout">POWER / PLAYWRIGHT</span>
                 </div>
-                <div class="status-bar-track">
-                  <div class="status-bar-fill status-bar-cyan" style="width: 89%"></div>
+                <div class="stat-track">
+                  <div class="stat-fill stat-fill-gold" style="width: 89%"></div>
                 </div>
               </div>
 
               <div>
-                <div class="flex justify-between font-mono-jp text-xs font-bold mb-1">
+                <div class="flex justify-between font-mono-tac text-xs font-bold mb-1">
                   <span>FRONTEND &amp; CODE</span>
-                  <span class="text-gold">REACT / TS / KOTLIN</span>
+                  <span class="text-flare">REACT / TS / KOTLIN</span>
                 </div>
-                <div class="status-bar-track">
-                  <div class="status-bar-fill status-bar-gold" style="width: 86%"></div>
+                <div class="stat-track">
+                  <div class="stat-fill stat-fill-flare" style="width: 86%"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Key Resume Snapshot Grid -->
+            <!-- Service Record Snapshot -->
             <div class="grid grid-cols-2 gap-3 text-left">
               <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
-                <div class="font-display text-xl text-accent">03</div>
-                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Industry Roles</div>
+                <div class="font-epic text-xl text-gold">03</div>
+                <div class="font-mono-tac text-[11px] text-muted mt-0.5">Expedition Roles</div>
               </div>
               <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
-                <div class="font-display text-xl text-cyan">8.3</div>
-                <div class="font-mono-jp text-[11px] text-muted mt-0.5">B.Tech CSE CGPA</div>
+                <div class="font-epic text-xl text-emerald-scout">8.3</div>
+                <div class="font-mono-tac text-[11px] text-muted mt-0.5">B.Tech CSE CGPA</div>
               </div>
               <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
-                <div class="font-display text-xl text-gold">03</div>
-                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Featured Arcs</div>
+                <div class="font-epic text-xl text-flare">03</div>
+                <div class="font-mono-tac text-[11px] text-muted mt-0.5">Operations Logged</div>
               </div>
               <div class="p-3 bg-[var(--bg-card-alt)] border border-[var(--border-subtle)]">
-                <div class="font-display text-xl text-accent">05</div>
-                <div class="font-mono-jp text-[11px] text-muted mt-0.5">Certifications</div>
+                <div class="font-epic text-xl text-gold">05</div>
+                <div class="font-mono-tac text-[11px] text-muted mt-0.5">Commendations</div>
               </div>
             </div>
           </div>
@@ -303,21 +301,21 @@
 
     <!-- =====================================================================
          ABOUT SECTION (#about)
-         Chapter 01 — Interactive Anime / Real Portrait Switch + Bio + Socials
+         Chapter 01 — Personnel File + Scout / Real Portrait Toggle
          ===================================================================== -->
     <section
       id="about"
-      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-secondary tactical-grid-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">プロフィール</div>
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">調査兵団</div>
 
       <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
-        <!-- Left Side: Interactive Portrait Frame (Anime / Real Switch) -->
+        <!-- Left Side: Interactive Portrait Frame (Scout / Real Switch) -->
         <div class="md:col-span-5 flex flex-col items-center gap-5 reveal-card">
           <div id="portraitFrame" class="portrait-frame w-72 sm:w-80 md:w-full max-w-sm aspect-[3/4]">
             <img
-              src="assets/harsh-anime-avatar.jpg"
-              alt="Harsh Tripathi Anime Portrait"
+              src="assets/harsh-aot-avatar.jpg"
+              alt="Harsh Tripathi Survey Corps Portrait"
               class="img-anime"
             />
             <img
@@ -326,45 +324,43 @@
               class="img-real"
             />
             <div class="portrait-caption">
-              <span id="portraitCaptionText">ANIME // ハルシュ・トリパティ</span>
-              <span class="text-[#ff3366]">●</span>
+              <span id="portraitCaptionText">SCOUT // 調査兵団・ハルシュ</span>
+              <span class="text-[#3f8f66]">●</span>
             </div>
           </div>
 
           <div class="portrait-mode-switch" role="group" aria-label="Portrait view mode">
-            <button id="modeAnimeBtn" type="button" class="portrait-mode-btn active">
-              <span><i class="fas fa-wand-magic-sparkles mr-1"></i> Anime</span>
+            <button id="modeScoutBtn" type="button" class="portrait-mode-btn active">
+              <i class="fas fa-shield-halved mr-1"></i> Scout
             </button>
             <button id="modeRealBtn" type="button" class="portrait-mode-btn">
-              <span><i class="fas fa-camera mr-1"></i> Real</span>
+              <i class="fas fa-camera mr-1"></i> Real
             </button>
           </div>
         </div>
 
-        <!-- Right Side: Bio, Highlights, Social Deck & Download CV -->
+        <!-- Right Side: Bio, Socials & Download Dossier -->
         <div class="md:col-span-7 reveal-card">
           <div class="flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第01章 // PROTAGONIST</span>
-            </span>
-            <span class="font-mono-jp text-xs text-muted">ABOUT ME</span>
+            <span class="scout-tag">第01章 // PERSONNEL FILE</span>
+            <span class="font-mono-tac text-xs text-muted">兵士プロフィール</span>
           </div>
 
           <h2 class="section-heading text-3xl sm:text-5xl mb-6">
             About <span class="stroke-word">Me</span>
           </h2>
 
-          <div class="manga-panel p-6 sm:p-8 space-y-4 mb-7">
+          <div class="dossier-panel p-6 sm:p-8 space-y-4 mb-7">
             <p class="text-base md:text-lg text-sub leading-relaxed">
-              Hello! I'm <span class="text-accent font-bold">Harsh Tripathi</span>, a Computer Science &amp; Engineering graduate (<strong>B.Tech CSE, 8.3 CGPA</strong>) based in
+              Hello! I'm <span class="text-gold font-bold">Harsh Tripathi</span>, a Computer Science &amp; Engineering graduate (<strong>B.Tech CSE, 8.3 CGPA</strong>) stationed in
               <strong>New Delhi, India</strong>. I currently serve as an
-              <span class="text-cyan font-bold">Associate MarTech Consultant at RightWave</span>, managing end-to-end marketing automation across
+              <span class="text-emerald-scout font-bold">Associate MarTech Consultant at RightWave</span>, commanding end-to-end marketing automation across
               <strong>Adobe Marketo Engage</strong>, <strong>HubSpot</strong>, <strong>Salesforce CRM</strong>, and <strong>Iterable</strong>.
             </p>
             <p class="text-base md:text-lg text-sub leading-relaxed">
-              Previously, I engineered automated legal department workflows at
-              <span class="text-accent font-bold">HPCL</span> using <strong>SharePoint &amp; Power Automate</strong>, and built enterprise web interfaces and automated QA test suites as a
-              <span class="text-cyan font-bold">Software Developer Trainee at Itech Enterprises</span> with <strong>React.js, TypeScript, Playwright, and Provar</strong>.
+              Earlier in my service record, I engineered automated legal department workflows at
+              <span class="text-gold font-bold">HPCL</span> using <strong>SharePoint &amp; Power Automate</strong>, and built enterprise web interfaces and automated QA suites as a
+              <span class="text-emerald-scout font-bold">Software Developer Trainee at Itech Enterprises</span> with <strong>React.js, TypeScript, Playwright, and Provar</strong>.
             </p>
 
             <div class="flex flex-wrap gap-2 pt-2">
@@ -427,12 +423,10 @@
             <a
               href="assets/Harsh_Tripathi_Resume.docx"
               download="Harsh_Tripathi_Resume.docx"
-              class="anime-btn-primary"
+              class="aot-btn-primary"
             >
-              <span>
-                <i class="fas fa-file-arrow-down text-sm"></i>
-                <span>Download CV</span>
-              </span>
+              <i class="fas fa-file-arrow-down text-sm"></i>
+              <span>Download Resume</span>
             </a>
           </div>
         </div>
@@ -441,54 +435,52 @@
 
     <!-- =====================================================================
          WORK EXPERIENCE SECTION (#experience)
-         Chapter 02 — Strictly Separate Work Experience Timeline
+         Chapter 02 — Strictly Separate Expedition Log
          ===================================================================== -->
     <section
       id="experience"
-      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-primary wall-stone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">職務経歴</div>
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">壁外調査</div>
 
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-16">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第02章 // CAREER LOG</span>
-            </span>
+            <span class="scout-tag">第02章 // EXPEDITION LOG</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Work <span class="stroke-word">Experience</span>
           </h2>
           <p class="text-muted max-w-xl mx-auto">
-            Professional missions across Marketing Technology, Enterprise Automation, and Software / QA Engineering.
+            Documented industry deployments across Marketing Technology, Enterprise Automation, and Software / QA Engineering.
           </p>
         </div>
 
         <div class="relative">
-          <!-- Glowing Vertical Spine -->
+          <!-- Spine -->
           <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-spine"></div>
 
           <!-- Role 1: RightWave (Left) -->
           <div class="relative mb-14 md:mb-20 md:flex justify-start reveal-card">
             <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2 md:pr-10">
-              <div class="manga-panel p-6 sm:p-8">
+              <div class="dossier-panel p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
+                  <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-[#efe9dc] border border-[var(--accent-secondary)]">
                     Jan 2026 – Present
                   </span>
-                  <span class="font-mono-jp text-xs text-muted">
-                    <i class="fas fa-location-dot text-accent mr-1"></i>Noida, India
+                  <span class="font-mono-tac text-xs text-muted">
+                    <i class="fas fa-location-dot text-gold mr-1"></i>Noida, India
                   </span>
                 </div>
                 <div class="flex items-start justify-between gap-3 mb-1">
-                  <h3 class="font-tech text-2xl font-bold text-accent">
+                  <h3 class="font-display text-2xl font-bold text-gold uppercase tracking-wide">
                     Associate MarTech Consultant
                   </h3>
-                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">現</span>
+                  <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">現</span>
                 </div>
-                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
-                  Guild: RightWave
+                <p class="font-mono-tac text-xs font-bold text-emerald-scout uppercase tracking-wider mb-4">
+                  REGIMENT: RightWave
                 </p>
 
                 <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
@@ -526,23 +518,23 @@
             <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2"></div>
             <div class="md:w-1/2 md:pl-10">
-              <div class="manga-panel p-6 sm:p-8">
+              <div class="dossier-panel p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#090b14]">
+                  <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#0b0e0c]">
                     Jul 2025 – Oct 2025
                   </span>
-                  <span class="font-mono-jp text-xs text-muted">
-                    <i class="fas fa-location-dot text-accent mr-1"></i>Delhi, India
+                  <span class="font-mono-tac text-xs text-muted">
+                    <i class="fas fa-location-dot text-gold mr-1"></i>Delhi, India
                   </span>
                 </div>
                 <div class="flex items-start justify-between gap-3 mb-1">
-                  <h3 class="font-tech text-2xl font-bold text-accent">
+                  <h3 class="font-display text-2xl font-bold text-gold uppercase tracking-wide">
                     Graduate Apprentice Trainee
                   </h3>
-                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">済</span>
+                  <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">済</span>
                 </div>
-                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
-                  Guild: HPCL (Hindustan Petroleum Corp. Ltd.)
+                <p class="font-mono-tac text-xs font-bold text-emerald-scout uppercase tracking-wider mb-4">
+                  REGIMENT: HPCL (Hindustan Petroleum Corp. Ltd.)
                 </p>
 
                 <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
@@ -568,23 +560,23 @@
           <div class="relative mb-6 md:flex justify-start reveal-card">
             <div class="hidden md:block absolute left-1/2 top-7 z-10 timeline-diamond"></div>
             <div class="md:w-1/2 md:pr-10">
-              <div class="manga-panel p-6 sm:p-8">
+              <div class="dossier-panel p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-gold)] text-[#090b14]">
+                  <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-flare)] text-[#efe9dc]">
                     Aug 2024 – Jan 2025
                   </span>
-                  <span class="font-mono-jp text-xs text-muted">
-                    <i class="fas fa-globe text-accent mr-1"></i>Remote
+                  <span class="font-mono-tac text-xs text-muted">
+                    <i class="fas fa-globe text-gold mr-1"></i>Remote
                   </span>
                 </div>
                 <div class="flex items-start justify-between gap-3 mb-1">
-                  <h3 class="font-tech text-2xl font-bold text-accent">
+                  <h3 class="font-display text-2xl font-bold text-gold uppercase tracking-wide">
                     Software Developer Trainee
                   </h3>
-                  <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">済</span>
+                  <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">済</span>
                 </div>
-                <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-4">
-                  Guild: Itech Enterprises
+                <p class="font-mono-tac text-xs font-bold text-emerald-scout uppercase tracking-wider mb-4">
+                  REGIMENT: Itech Enterprises
                 </p>
 
                 <ul class="space-y-2.5 text-sm text-sub list-disc pl-5 mb-5">
@@ -613,20 +605,18 @@
 
     <!-- =====================================================================
          TECH STACK SECTION (#tech-stack)
-         Chapter 03 — Sticky Category Labels + Skill Matrix
+         Chapter 03 — Arsenal & ODM Gear Matrix
          ===================================================================== -->
     <section
       id="tech-stack"
-      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-secondary tactical-grid-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">技術能力</div>
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">立体機動</div>
 
       <div class="relative z-10 max-w-7xl mx-auto">
         <div class="text-center mb-16">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第03章 // ABILITY TREE</span>
-            </span>
+            <span class="scout-tag">第03章 // ARSENAL &amp; GEAR</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl">
             Tech <span class="stroke-word">Stack</span>
@@ -637,18 +627,18 @@
           <!-- Category 1: MARTECH & CRM -->
           <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
             <div class="w-full md:w-1/5 md:sticky md:top-28">
-              <div class="font-tech text-lg font-bold tracking-wider uppercase text-accent">
+              <div class="font-display text-xl font-bold tracking-wider uppercase text-gold">
                 MARTECH &amp; CRM
               </div>
-              <div class="font-jp text-xs text-muted mt-1">マーケティング自動化</div>
+              <div class="font-jp text-xs text-muted mt-1">信号作戦・自動化装備</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-bullseye text-accent text-xl"></i>
+                <i class="fas fa-bullseye text-gold text-xl"></i>
                 <span class="text-sm font-bold">Adobe Marketo</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fab fa-hubspot text-[#ff7a59] text-xl"></i>
+                <i class="fab fa-hubspot text-[#e07a5f] text-xl"></i>
                 <span class="text-sm font-bold">HubSpot CRM</span>
               </div>
               <div class="tech-item flex items-center gap-3">
@@ -656,23 +646,23 @@
                 <span class="text-sm font-bold">Salesforce</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-paper-plane text-cyan text-xl"></i>
+                <i class="fas fa-paper-plane text-emerald-scout text-xl"></i>
                 <span class="text-sm font-bold">Iterable</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-filter text-accent text-xl"></i>
+                <i class="fas fa-filter text-gold text-xl"></i>
                 <span class="text-sm font-bold">Lead Scoring</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-envelope-open-text text-cyan text-xl"></i>
+                <i class="fas fa-envelope-open-text text-emerald-scout text-xl"></i>
                 <span class="text-sm font-bold">Nurture Flows</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-vial text-gold text-xl"></i>
+                <i class="fas fa-vial text-flare text-xl"></i>
                 <span class="text-sm font-bold">A/B Testing</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-chart-line text-accent text-xl"></i>
+                <i class="fas fa-chart-line text-gold text-xl"></i>
                 <span class="text-sm font-bold">EPR / ETR Reports</span>
               </div>
             </div>
@@ -681,10 +671,10 @@
           <!-- Category 2: LANGUAGES & DEV -->
           <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
             <div class="w-full md:w-1/5 md:sticky md:top-28">
-              <div class="font-tech text-lg font-bold tracking-wider uppercase text-cyan">
+              <div class="font-display text-xl font-bold tracking-wider uppercase text-emerald-scout">
                 LANGUAGES &amp; DEV
               </div>
-              <div class="font-jp text-xs text-muted mt-1">開発言語・フレームワーク</div>
+              <div class="font-jp text-xs text-muted mt-1">開発兵装・言語</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
@@ -725,10 +715,10 @@
           <!-- Category 3: AUTOMATION & QA -->
           <div class="flex md:flex-row flex-col gap-8 items-start reveal-card">
             <div class="w-full md:w-1/5 md:sticky md:top-28">
-              <div class="font-tech text-lg font-bold tracking-wider uppercase text-gold">
+              <div class="font-display text-xl font-bold tracking-wider uppercase text-flare">
                 AUTOMATION &amp; QA
               </div>
-              <div class="font-jp text-xs text-muted mt-1">品質保証・自動化ツール</div>
+              <div class="font-jp text-xs text-muted mt-1">品質検証・自動装置</div>
             </div>
             <div class="w-full md:w-4/5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
               <div class="tech-item flex items-center gap-3">
@@ -736,15 +726,15 @@
                 <span class="text-sm font-bold">Playwright</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-vial-circle-check text-accent text-xl"></i>
+                <i class="fas fa-vial-circle-check text-gold text-xl"></i>
                 <span class="text-sm font-bold">Provar QA</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-bolt text-cyan text-xl"></i>
+                <i class="fas fa-bolt text-emerald-scout text-xl"></i>
                 <span class="text-sm font-bold">Power Automate</span>
               </div>
               <div class="tech-item flex items-center gap-3">
-                <i class="fas fa-share-nodes text-[#0ea5e9] text-xl"></i>
+                <i class="fas fa-share-nodes text-gold text-xl"></i>
                 <span class="text-sm font-bold">SharePoint</span>
               </div>
               <div class="tech-item flex items-center gap-3">
@@ -771,26 +761,24 @@
 
     <!-- =====================================================================
          PROJECTS SECTION (#projects)
-         Chapter 04 — Anime Arc / Episode Key Visual Cards + Dossier Modal
+         Chapter 04 — Operation Archives + Interactive Dossier Modal
          ===================================================================== -->
     <section
       id="projects"
-      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-primary wall-stone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">主要作品</div>
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">極秘作戦</div>
 
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-14">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第04章 // FEATURED ARCS</span>
-            </span>
+            <span class="scout-tag">第04章 // OPERATION ARCHIVES</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Featured <span class="stroke-word">Projects</span>
           </h2>
           <p class="text-muted text-lg">
-            Key visual builds across Mobile Safety, Web3 Governance, and AI / NLP Research.
+            Key visual builds spanning Mobile Reconnaissance, Web3 Governance, and AI / NLP Intelligence.
           </p>
         </div>
 
@@ -799,15 +787,17 @@
           <article class="project-card flex flex-col reveal-card">
             <div class="project-card-banner h-52">
               <img
-                src="assets/project-yathartha.jpg"
-                alt="Yathartha Connect Anime Key Visual"
+                src="assets/aot-project-yathartha.jpg"
+                alt="Yathartha Connect Operation Banner"
               />
-              <span class="project-ep-badge"><span>ARC 01 // ANDROID</span></span>
+              <span class="project-op-badge">OP 01 // WALL RADAR</span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-tech text-2xl font-bold mb-2">Yathartha Connect</h3>
+                <h3 class="font-display text-2xl font-bold uppercase tracking-wide mb-2">
+                  Yathartha Connect
+                </h3>
                 <p class="text-sm text-sub leading-relaxed mb-4">
                   Safety-focused Android app built with Kotlin featuring real-time GPS location tracking, SOS emergency alerts, Google Maps API integration, and Firebase cloud sync.
                 </p>
@@ -836,7 +826,7 @@
                 <button
                   type="button"
                   data-open-dossier="yathartha"
-                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-[#efe9dc] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--accent-secondary)] hover:bg-[var(--accent-primary-hover)] transition cursor-pointer"
                 >
                   <i class="fas fa-book-open mr-1"></i> Dossier
                 </button>
@@ -844,7 +834,7 @@
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
                   <i class="fab fa-github mr-1"></i> Code
                 </a>
@@ -856,15 +846,17 @@
           <article class="project-card flex flex-col reveal-card">
             <div class="project-card-banner h-52">
               <img
-                src="assets/project-qsamriddhi.jpg"
-                alt="Q Samriddhi Anime Key Visual"
+                src="assets/aot-project-qsamriddhi.jpg"
+                alt="Q Samriddhi Operation Banner"
               />
-              <span class="project-ep-badge"><span>ARC 02 // WEB3</span></span>
+              <span class="project-op-badge">OP 02 // THE PATHS</span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-tech text-2xl font-bold mb-2">Q Samriddhi</h3>
+                <h3 class="font-display text-2xl font-bold uppercase tracking-wide mb-2">
+                  Q Samriddhi
+                </h3>
                 <p class="text-sm text-sub leading-relaxed mb-4">
                   Blockchain governance platform built with Solidity, Truffle, and Hardhat to transform gaming by addressing centralization, transparency, and player-driven control.
                 </p>
@@ -879,11 +871,11 @@
                     Hardhat
                   </span>
                   <span class="project-badge">
-                    <i class="fas fa-link text-cyan"></i>
+                    <i class="fas fa-link text-gold"></i>
                     Truffle
                   </span>
                   <span class="project-badge">
-                    <i class="fab fa-ethereum text-accent"></i>
+                    <i class="fab fa-ethereum text-emerald-scout"></i>
                     Web3
                   </span>
                 </div>
@@ -893,7 +885,7 @@
                 <button
                   type="button"
                   data-open-dossier="qsamriddhi"
-                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-[#efe9dc] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--accent-secondary)] hover:bg-[var(--accent-primary-hover)] transition cursor-pointer"
                 >
                   <i class="fas fa-book-open mr-1"></i> Dossier
                 </button>
@@ -901,7 +893,7 @@
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
                   <i class="fab fa-github mr-1"></i> Code
                 </a>
@@ -914,14 +906,15 @@
             <div class="project-card-banner h-52">
               <img
                 src="assets/project-sentiment.jpg"
-                alt="Sentiment Analysis of Users on X Anime Key Visual"
+                alt="Sentiment Analysis on X Operation Banner"
+                class="aot-sentiment-grade"
               />
-              <span class="project-ep-badge"><span>ARC 03 // AI &amp; NLP</span></span>
+              <span class="project-op-badge">OP 03 // FLARE SIGNALS</span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="font-tech text-2xl font-bold mb-2">
+                <h3 class="font-display text-2xl font-bold uppercase tracking-wide mb-2">
                   Sentiment Analysis on "X"
                 </h3>
                 <p class="text-sm text-sub leading-relaxed mb-4">
@@ -934,15 +927,15 @@
                     Python
                   </span>
                   <span class="project-badge">
-                    <i class="fas fa-brain text-accent"></i>
+                    <i class="fas fa-brain text-gold"></i>
                     AI &amp; NLP
                   </span>
                   <span class="project-badge">
-                    <i class="fas fa-chart-pie text-cyan"></i>
+                    <i class="fas fa-chart-pie text-emerald-scout"></i>
                     Polarity
                   </span>
                   <span class="project-badge">
-                    <i class="fas fa-book-open text-gold"></i>
+                    <i class="fas fa-book-open text-flare"></i>
                     Journal
                   </span>
                 </div>
@@ -952,7 +945,7 @@
                 <button
                   type="button"
                   data-open-dossier="sentiment"
-                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-white font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border-strong)] hover:opacity-90 transition cursor-pointer"
+                  class="flex-1 py-2.5 px-3 bg-[var(--accent-primary)] text-[#efe9dc] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--accent-secondary)] hover:bg-[var(--accent-primary-hover)] transition cursor-pointer"
                 >
                   <i class="fas fa-book-open mr-1"></i> Dossier
                 </button>
@@ -960,7 +953,7 @@
                   href="https://github.com/sahilihas"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-tech font-bold text-xs uppercase tracking-wider border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
+                  class="py-2.5 px-4 bg-[var(--bg-card-alt)] text-[var(--text-primary)] font-display font-bold text-xs uppercase tracking-[0.14em] border-2 border-[var(--ink-border)] hover:border-[var(--accent-secondary)] transition"
                 >
                   <i class="fab fa-github mr-1"></i> Code
                 </a>
@@ -973,20 +966,18 @@
 
     <!-- =====================================================================
          EDUCATION SECTION (#education)
-         Chapter 05 — Strictly Separate Academic Degrees
+         Chapter 05 — Strictly Separate Training Corps Records
          ===================================================================== -->
     <section
       id="education"
-      class="relative section-surface-secondary halftone-bg section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-secondary tactical-grid-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">学歴記録</div>
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">訓練兵団</div>
 
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-14">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第05章 // ACADEMY</span>
-            </span>
+            <span class="scout-tag">第05章 // TRAINING CORPS</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl">
             My <span class="stroke-word">Education</span>
@@ -994,19 +985,19 @@
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
-          <div class="manga-panel p-8 reveal-card">
+          <div class="dossier-panel p-8 reveal-card">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
+              <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-[#efe9dc] border border-[var(--accent-secondary)]">
                 2021 – 2024
               </span>
-              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#090b14]">
+              <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-secondary)] text-[#0b0e0c]">
                 CGPA: 8.3 / 10
               </span>
             </div>
-            <h3 class="font-tech text-2xl font-bold text-accent mb-2">
+            <h3 class="font-display text-2xl font-bold text-gold uppercase tracking-wide mb-2">
               B.Tech, Computer Science &amp; Engineering
             </h3>
-            <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-3">
+            <p class="font-mono-tac text-xs font-bold text-emerald-scout uppercase tracking-wider mb-3">
               <i class="fas fa-university mr-1.5"></i>Delhi Technical Campus, India
             </p>
             <p class="text-sm text-sub leading-relaxed">
@@ -1014,23 +1005,23 @@
             </p>
           </div>
 
-          <div class="manga-panel p-8 reveal-card">
+          <div class="dossier-panel p-8 reveal-card">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-white">
+              <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-primary)] text-[#efe9dc] border border-[var(--accent-secondary)]">
                 2018 – 2021
               </span>
-              <span class="font-mono-jp text-xs font-bold px-3 py-1 bg-[var(--accent-gold)] text-[#090b14]">
+              <span class="font-mono-tac text-xs font-bold px-3 py-1 bg-[var(--accent-flare)] text-[#efe9dc]">
                 CGPA: 8.0 / 10
               </span>
             </div>
-            <h3 class="font-tech text-2xl font-bold text-accent mb-2">
+            <h3 class="font-display text-2xl font-bold text-gold uppercase tracking-wide mb-2">
               Diploma in Computer Science
             </h3>
-            <p class="font-tech text-sm font-bold text-cyan uppercase tracking-wider mb-3">
+            <p class="font-mono-tac text-xs font-bold text-emerald-scout uppercase tracking-wider mb-3">
               <i class="fas fa-graduation-cap mr-1.5"></i>GB Pant Institute of Technology, India
             </p>
             <p class="text-sm text-sub leading-relaxed">
-              Established strong engineering fundamentals in Computer Networks, Database Management Systems, Object-Oriented Programming, and Web Development.
+              Built disciplined engineering foundations in Computer Networks, Database Management Systems, Object-Oriented Programming, and Web Technologies.
             </p>
           </div>
         </div>
@@ -1039,20 +1030,18 @@
 
     <!-- =====================================================================
          CERTIFICATIONS SECTION (#certifications)
-         Chapter 06 — Achievement Badges (5 Exact Credentials)
+         Chapter 06 — Commendations & Military Honors (5 Exact Credentials)
          ===================================================================== -->
     <section
       id="certifications"
-      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-primary wall-stone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">認定資格</div>
+      <div class="vertical-jp-deco left-6 top-16" aria-hidden="true">勲章記録</div>
 
       <div class="relative z-10 max-w-6xl mx-auto">
         <div class="text-center mb-14">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>第06章 // CREDENTIALS</span>
-            </span>
+            <span class="scout-tag">第06章 // COMMENDATIONS</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl">
             Verified <span class="stroke-word">Certifications</span>
@@ -1060,71 +1049,81 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="manga-panel p-6 reveal-card">
+          <div class="dossier-panel p-6 reveal-card">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 bg-[var(--accent-primary)] text-white flex items-center justify-center text-xl border-2 border-[var(--ink-border-strong)] shadow-[3px_3px_0_var(--accent-secondary)]">
+              <div class="w-12 h-12 bg-[var(--accent-primary)] text-[#efe9dc] flex items-center justify-center text-xl border-2 border-[var(--accent-secondary)]">
                 <i class="fas fa-shield-halved"></i>
               </div>
-              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
+              <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">勲</span>
             </div>
-            <h3 class="font-tech text-lg font-bold mb-1">Honeywell Cybersecurity Training</h3>
-            <p class="font-mono-jp text-xs font-bold text-accent mb-2">Palo Alto</p>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide mb-1">
+              Honeywell Cybersecurity Training
+            </h3>
+            <p class="font-mono-tac text-xs font-bold text-gold mb-2">Palo Alto</p>
             <p class="text-xs text-sub">
               Enterprise network defense, threat prevention, and cybersecurity fundamentals.
             </p>
           </div>
 
-          <div class="manga-panel p-6 reveal-card">
+          <div class="dossier-panel p-6 reveal-card">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#0b0e0c] flex items-center justify-center text-xl border-2 border-[var(--ink-border)]">
                 <i class="fab fa-android"></i>
               </div>
-              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
+              <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">勲</span>
             </div>
-            <h3 class="font-tech text-lg font-bold mb-1">Android Development in Kotlin</h3>
-            <p class="font-mono-jp text-xs font-bold text-cyan mb-2">Google Developers</p>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide mb-1">
+              Android Development in Kotlin
+            </h3>
+            <p class="font-mono-tac text-xs font-bold text-emerald-scout mb-2">Google Developers</p>
             <p class="text-xs text-sub">
               Native Android architecture, Kotlin coroutines, Jetpack components, and responsive UI.
             </p>
           </div>
 
-          <div class="manga-panel p-6 reveal-card">
+          <div class="dossier-panel p-6 reveal-card">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 bg-[var(--accent-gold)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+              <div class="w-12 h-12 bg-[var(--accent-flare)] text-[#efe9dc] flex items-center justify-center text-xl border-2 border-[var(--accent-secondary)]">
                 <i class="fas fa-cloud"></i>
               </div>
-              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
+              <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">勲</span>
             </div>
-            <h3 class="font-tech text-lg font-bold mb-1">Introduction to Cloud Computing</h3>
-            <p class="font-mono-jp text-xs font-bold text-gold mb-2">IBM Cloud</p>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide mb-1">
+              Introduction to Cloud Computing
+            </h3>
+            <p class="font-mono-tac text-xs font-bold text-flare mb-2">IBM Cloud</p>
             <p class="text-xs text-sub">
               Cloud service models (IaaS, PaaS, SaaS), virtualization, and cloud-native architecture.
             </p>
           </div>
 
-          <div class="manga-panel p-6 reveal-card">
+          <div class="dossier-panel p-6 reveal-card">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 bg-[var(--accent-primary)] text-white flex items-center justify-center text-xl border-2 border-[var(--ink-border-strong)] shadow-[3px_3px_0_var(--accent-secondary)]">
+              <div class="w-12 h-12 bg-[var(--accent-primary)] text-[#efe9dc] flex items-center justify-center text-xl border-2 border-[var(--accent-secondary)]">
                 <i class="fas fa-code-branch"></i>
               </div>
-              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
+              <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">勲</span>
             </div>
-            <h3 class="font-tech text-lg font-bold mb-1">OpenSource Contribution</h3>
-            <p class="font-mono-jp text-xs font-bold text-accent mb-2">SSOC and TSOC</p>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide mb-1">
+              OpenSource Contribution
+            </h3>
+            <p class="font-mono-tac text-xs font-bold text-gold mb-2">SSOC and TSOC</p>
             <p class="text-xs text-sub">
               Collaborative software contributions recognized across open-source summer programs.
             </p>
           </div>
 
-          <div class="manga-panel p-6 reveal-card">
+          <div class="dossier-panel p-6 reveal-card">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#090b14] flex items-center justify-center text-xl border-2 border-[var(--ink-border)] shadow-[3px_3px_0_var(--accent-primary)]">
+              <div class="w-12 h-12 bg-[var(--accent-secondary)] text-[#0b0e0c] flex items-center justify-center text-xl border-2 border-[var(--ink-border)]">
                 <i class="fas fa-handshake"></i>
               </div>
-              <span class="hanko-seal !w-7 !h-7 !text-xs" aria-hidden="true">証</span>
+              <span class="aot-seal !w-8 !h-8 !text-xs" aria-hidden="true">勲</span>
             </div>
-            <h3 class="font-tech text-lg font-bold mb-1">Life Skills Programme</h3>
-            <p class="font-mono-jp text-xs font-bold text-cyan mb-2">Barclays</p>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide mb-1">
+              Life Skills Programme
+            </h3>
+            <p class="font-mono-tac text-xs font-bold text-emerald-scout mb-2">Barclays</p>
             <p class="text-xs text-sub">
               Workplace leadership, agile problem-solving, and professional communication skills.
             </p>
@@ -1138,34 +1137,34 @@
          ===================================================================== -->
     <section
       id="github-activity"
-      class="section-surface-secondary halftone-bg-dense section-divider py-20 px-6"
+      class="section-surface-secondary tactical-grid-bg section-divider py-20 px-6"
     >
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
           <h2 class="section-heading text-3xl sm:text-4xl mb-2">
             GitHub <span class="stroke-word">Activity</span>
           </h2>
-          <p class="font-mono-jp text-xs text-muted uppercase tracking-widest">
-            LIVE SYNC // @SAHILIHAS
+          <p class="font-mono-tac text-xs text-muted uppercase tracking-widest">
+            壁外通信 // LIVE RECON FEED (@SAHILIHAS)
           </p>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="manga-panel p-6 text-center reveal-card">
-            <div class="font-display text-3xl text-accent mb-1" id="githubRepos">10+</div>
-            <div class="font-mono-jp text-xs text-muted">Public Repos</div>
+          <div class="dossier-panel p-6 text-center reveal-card">
+            <div class="font-epic text-3xl text-gold mb-1" id="githubRepos">10+</div>
+            <div class="font-mono-tac text-xs text-muted">Public Repos</div>
           </div>
-          <div class="manga-panel p-6 text-center reveal-card">
-            <div class="font-display text-3xl text-cyan mb-1" id="githubStars">5+</div>
-            <div class="font-mono-jp text-xs text-muted">Total Stars</div>
+          <div class="dossier-panel p-6 text-center reveal-card">
+            <div class="font-epic text-3xl text-emerald-scout mb-1" id="githubStars">5+</div>
+            <div class="font-mono-tac text-xs text-muted">Total Stars</div>
           </div>
-          <div class="manga-panel p-6 text-center reveal-card">
-            <div class="font-display text-3xl text-gold mb-1" id="githubFollowers">10+</div>
-            <div class="font-mono-jp text-xs text-muted">Followers</div>
+          <div class="dossier-panel p-6 text-center reveal-card">
+            <div class="font-epic text-3xl text-flare mb-1" id="githubFollowers">10+</div>
+            <div class="font-mono-tac text-xs text-muted">Followers</div>
           </div>
-          <div class="manga-panel p-6 text-center reveal-card">
-            <div class="font-display text-3xl text-accent mb-1">2026</div>
-            <div class="font-mono-jp text-xs text-muted">Active Season</div>
+          <div class="dossier-panel p-6 text-center reveal-card">
+            <div class="font-epic text-3xl text-gold mb-1">2026</div>
+            <div class="font-mono-tac text-xs text-muted">Active Year</div>
           </div>
         </div>
       </div>
@@ -1173,20 +1172,18 @@
 
     <!-- =====================================================================
          CONTACT SECTION (#contact)
-         Chapter 07 — Final Episode Contact Panel & Footer
+         Final Chapter — Dispatch Signal Flare & Shinzou wo Sasageyo Footer
          ===================================================================== -->
     <section
       id="contact"
-      class="relative section-surface-primary section-divider py-24 px-6 overflow-hidden"
+      class="relative section-surface-primary wall-stone-bg section-divider py-24 px-6 overflow-hidden"
     >
-      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">連絡窓口</div>
+      <div class="vertical-jp-deco right-6 top-16" aria-hidden="true">信号通信</div>
 
       <div class="relative z-10 max-w-5xl mx-auto">
         <div class="text-center mb-14">
           <div class="inline-flex items-center gap-3 mb-3">
-            <span class="manga-tag">
-              <span>最終章 // NEXT EPISODE</span>
-            </span>
+            <span class="scout-tag scout-tag-flare">最終章 // DISPATCH SIGNAL</span>
           </div>
           <h2 class="section-heading text-3xl sm:text-5xl mb-3">
             Let's <span class="stroke-word">Connect</span>
@@ -1198,56 +1195,56 @@
 
         <div class="grid md:grid-cols-12 gap-8 items-start mb-16">
           <div class="md:col-span-5 space-y-5 reveal-card">
-            <div class="manga-panel p-6">
+            <div class="dossier-panel p-6">
               <div class="flex items-center justify-between mb-1">
-                <span class="font-mono-jp text-xs font-bold text-accent uppercase">Direct Mail</span>
+                <span class="font-mono-tac text-xs font-bold text-gold uppercase">Direct Mail</span>
                 <button
                   type="button"
                   id="copyEmailBtn"
-                  class="font-mono-jp text-[11px] font-bold px-2.5 py-1 border border-[var(--ink-border)] hover:bg-[var(--accent-primary)] hover:text-white transition cursor-pointer"
+                  class="font-mono-tac text-[11px] font-bold px-2.5 py-1 border border-[var(--ink-border)] hover:bg-[var(--accent-primary)] hover:text-[#efe9dc] transition cursor-pointer"
                 >
                   <i class="far fa-copy mr-1"></i>Copy
                 </button>
               </div>
               <a
                 href="mailto:harsh21tripathi@gmail.com"
-                class="font-tech text-lg font-bold hover:text-accent transition break-all"
+                class="font-display text-lg font-bold tracking-wide hover:text-gold transition break-all"
               >
                 harsh21tripathi@gmail.com
               </a>
             </div>
 
-            <div class="manga-panel p-6">
-              <div class="font-mono-jp text-xs font-bold text-cyan uppercase mb-1">Hotline</div>
-              <a href="tel:+917982163076" class="font-tech text-lg font-bold hover:text-cyan transition">
+            <div class="dossier-panel p-6">
+              <div class="font-mono-tac text-xs font-bold text-emerald-scout uppercase mb-1">Direct Line</div>
+              <a href="tel:+917982163076" class="font-display text-lg font-bold tracking-wide hover:text-emerald-scout transition">
                 +91-7982163076
               </a>
             </div>
 
-            <div class="manga-panel p-6">
-              <div class="font-mono-jp text-xs font-bold text-gold uppercase mb-1">Base Location</div>
-              <p class="font-tech text-lg font-bold">New Delhi / Noida, India</p>
+            <div class="dossier-panel p-6">
+              <div class="font-mono-tac text-xs font-bold text-flare uppercase mb-1">HQ Coordinates</div>
+              <p class="font-display text-lg font-bold tracking-wide">New Delhi / Noida, India</p>
             </div>
           </div>
 
           <div class="md:col-span-7 reveal-card">
-            <form id="contactForm" class="contact-form manga-panel p-7 sm:p-8 space-y-5">
+            <form id="contactForm" class="contact-form dossier-panel p-7 sm:p-8 space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label class="block font-mono-jp text-xs font-bold uppercase text-accent mb-2" for="senderName">
-                    Your Name
+                  <label class="block font-mono-tac text-xs font-bold uppercase text-gold mb-2" for="senderName">
+                    Scout / Sender Name
                   </label>
                   <input
                     type="text"
                     id="senderName"
                     required
-                    placeholder="Naruto Uzumaki"
+                    placeholder="Erwin Smith"
                     class="w-full px-4 py-3"
                   />
                 </div>
                 <div>
-                  <label class="block font-mono-jp text-xs font-bold uppercase text-cyan mb-2" for="senderEmail">
-                    Your Email
+                  <label class="block font-mono-tac text-xs font-bold uppercase text-emerald-scout mb-2" for="senderEmail">
+                    Return Address (Email)
                   </label>
                   <input
                     type="email"
@@ -1260,8 +1257,8 @@
               </div>
 
               <div>
-                <label class="block font-mono-jp text-xs font-bold uppercase text-gold mb-2" for="senderSubject">
-                  Mission Subject
+                <label class="block font-mono-tac text-xs font-bold uppercase text-flare mb-2" for="senderSubject">
+                  Mission Briefing Subject
                 </label>
                 <input
                   type="text"
@@ -1273,76 +1270,75 @@
               </div>
 
               <div>
-                <label class="block font-mono-jp text-xs font-bold uppercase text-accent mb-2" for="senderMessage">
+                <label class="block font-mono-tac text-xs font-bold uppercase text-gold mb-2" for="senderMessage">
                   Dispatch Message
                 </label>
                 <textarea
                   id="senderMessage"
                   rows="4"
                   required
-                  placeholder="Hi Harsh, let's build something unforgettable..."
+                  placeholder="Hi Harsh, we have a mission beyond the walls..."
                   class="w-full px-4 py-3"
                 ></textarea>
               </div>
 
-              <button type="submit" class="w-full anime-btn-primary justify-center">
-                <span>
-                  <i class="fas fa-paper-plane text-xs"></i>
-                  <span>Send Dispatch via Email</span>
-                </span>
+              <button type="submit" class="w-full aot-btn-primary justify-center">
+                <i class="fas fa-paper-plane text-xs"></i>
+                <span>Send Signal Dispatch</span>
               </button>
             </form>
           </div>
         </div>
 
-        <!-- Manga Ending Footer -->
+        <!-- Survey Corps Ending Footer -->
         <footer class="text-center flex flex-col items-center gap-4 pt-10 border-t-2 border-[var(--border-subtle)]">
-          <div class="font-display text-2xl sm:text-3xl tracking-wider">
-            つづく <span class="text-accent">//</span> TO BE CONTINUED
+          <div class="crest-divider">
+            <span class="aot-seal !w-9 !h-9 !text-base" aria-hidden="true">翼</span>
+          </div>
+          <div class="font-epic text-2xl sm:text-3xl tracking-[0.12em]">
+            心臓を捧げよ <span class="text-gold">//</span> SHINZOU WO SASAGEYO
           </div>
           <a
             href="https://github.com/sahilihas/Harsh-Tripathi-Portfolio"
             target="_blank"
             rel="noopener noreferrer"
-            class="anime-btn-outline !py-2.5 !px-5 !text-xs"
+            class="aot-btn-outline !py-2.5 !px-5 !text-xs"
           >
-            <span>
-              <i class="fab fa-github text-sm"></i>
-              <span>Star Repository</span>
-              <i class="fas fa-star text-gold text-xs"></i>
-            </span>
+            <i class="fab fa-github text-sm"></i>
+            <span>Star Repository</span>
+            <i class="fas fa-star text-gold text-xs"></i>
           </a>
-          <p class="font-mono-jp text-xs text-muted pt-2">
-            &copy; 2026 Harsh Tripathi (ハルシュ・トリパティ) — All Rights Reserved.
+          <p class="font-mono-tac text-xs text-muted pt-2">
+            &copy; 2026 Harsh Tripathi (調査兵団・ハルシュ) — All Rights Reserved.
           </p>
         </footer>
       </div>
     </section>
 
-    <!-- Project Dossier Modal -->
+    <!-- Operation Dossier Modal -->
     <div id="dossierModal" class="dossier-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="dossier-modal">
-        <div class="relative h-52 overflow-hidden border-b-2 border-[var(--accent-primary)]">
+        <div class="relative h-52 overflow-hidden border-b-2 border-[var(--accent-secondary)]">
           <img id="modalBanner" src="" alt="" class="w-full h-full object-cover" />
           <button
             id="modalCloseBtn"
             type="button"
-            aria-label="Close dossier modal"
-            class="absolute top-3 right-3 w-9 h-9 bg-[#090b14] text-white border-2 border-[#00e5ff] flex items-center justify-center hover:bg-[#ff3366] transition cursor-pointer"
+            aria-label="Close operation dossier"
+            class="absolute top-3 right-3 w-9 h-9 bg-[#0b0e0c] text-[#efe9dc] border-2 border-[#e8b059] flex items-center justify-center hover:bg-[#d64045] transition cursor-pointer"
           >
             <i class="fas fa-xmark"></i>
           </button>
-          <span id="modalArc" class="project-ep-badge"></span>
+          <span id="modalOp" class="project-op-badge"></span>
         </div>
 
         <div class="p-6 sm:p-7 space-y-4">
           <div>
-            <h3 id="modalTitle" class="font-tech text-2xl sm:text-3xl font-bold"></h3>
-            <p id="modalSubtitle" class="font-mono-jp text-xs text-cyan uppercase tracking-wider mt-1"></p>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide"></h3>
+            <p id="modalSubtitle" class="font-mono-tac text-xs text-gold uppercase tracking-wider mt-1"></p>
           </div>
           <p id="modalDesc" class="text-sm text-sub leading-relaxed"></p>
           <div>
-            <h4 class="font-mono-jp text-xs font-bold uppercase text-accent mb-2">Key Highlights</h4>
+            <h4 class="font-mono-tac text-xs font-bold uppercase text-emerald-scout mb-2">Operation Highlights</h4>
             <ul id="modalHighlights" class="space-y-1.5"></ul>
           </div>
           <div id="modalStack" class="flex flex-wrap gap-2 pt-1"></div>
@@ -1352,12 +1348,10 @@
               href="https://github.com/sahilihas"
               target="_blank"
               rel="noopener noreferrer"
-              class="anime-btn-primary !py-2.5 !px-5 !text-xs"
+              class="aot-btn-primary !py-2.5 !px-5 !text-xs"
             >
-              <span>
-                <i class="fab fa-github"></i>
-                <span>View on GitHub</span>
-              </span>
+              <i class="fab fa-github"></i>
+              <span>View on GitHub</span>
             </a>
           </div>
         </div>
@@ -1373,7 +1367,7 @@
       harsh21tripathi@gmail.com
     </a>
 
-    <!-- Back to Top Button -->
+    <!-- Back to Top Flare Button -->
     <div class="back2top-wrap">
       <button class="back2top-button" id="backToTop" aria-label="Back to Top">
         <i class="fas fa-arrow-up text-sm"></i>

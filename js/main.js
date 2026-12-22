@@ -1,24 +1,24 @@
 /* ==========================================================================
-   HARSH TRIPATHI — ANIME / MANGA EDITORIAL PORTFOLIO
-   Main JavaScript: Sakura Petal Canvas, Cut-in Loader, Theme Switcher,
-   Anime/Real Portrait Switcher, Scroll Katana Bar, Project Dossier Modal,
-   GSAP ScrollTrigger Animations, GitHub Live Stats, Contact Form
+   HARSH TRIPATHI — ATTACK ON TITAN (進撃の巨人) SCOUT REGIMENT PORTFOLIO
+   Main JavaScript: Rising Embers & Ash Canvas, Titan-Lightning Loader,
+   Night Recon / Paradis Parchment Theme Switcher, Scout/Real Portrait Toggle,
+   ODM Scroll Gauge, Operation Dossier Modal, GSAP ScrollTrigger, Live GitHub
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   /* ------------------------------------------------------------------------
-     1. DARK ("SHIBUYA NIGHT") / LIGHT ("MANGA PAPER") THEME SWITCHER
+     1. DARK ("NIGHT RECON") / LIGHT ("PARADIS PARCHMENT") THEME SWITCHER
      ------------------------------------------------------------------------ */
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
 
-  const savedTheme = localStorage.getItem("harsh-anime-theme") || "dark";
+  const savedTheme = localStorage.getItem("harsh-aot-theme") || "dark";
   applyTheme(savedTheme);
 
   function applyTheme(theme) {
     htmlEl.setAttribute("data-theme", theme);
-    localStorage.setItem("harsh-anime-theme", theme);
+    localStorage.setItem("harsh-aot-theme", theme);
     if (themeIcon) {
       themeIcon.className =
         theme === "dark" ? "fas fa-sun text-sm" : "fas fa-moon text-sm";
@@ -26,8 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (themeToggle) {
       themeToggle.title =
         theme === "dark"
-          ? "Switch to Manga Paper (Light Mode)"
-          : "Switch to Shibuya Night (Dark Mode)";
+          ? "Switch to Paradis Parchment (Light Mode)"
+          : "Switch to Night Recon (Dark Mode)";
     }
   }
 
@@ -39,28 +39,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     2. DRIFTING SAKURA PETALS CANVAS (WITH NAVBAR TOGGLE)
+     2. RISING EMBERS & ASH CANVAS (WITH NAVBAR TOGGLE)
      ------------------------------------------------------------------------ */
-  const sakuraCanvas = document.getElementById("sakura-canvas");
-  const petalToggle = document.getElementById("petalToggle");
-  let petalsEnabled = localStorage.getItem("harsh-sakura-petals") !== "off";
+  const embersCanvas = document.getElementById("embers-canvas");
+  const emberToggle = document.getElementById("emberToggle");
+  let embersEnabled = localStorage.getItem("harsh-aot-embers") !== "off";
 
-  if (petalToggle && sakuraCanvas) {
-    if (!petalsEnabled) {
-      sakuraCanvas.classList.add("petals-hidden");
-      petalToggle.classList.remove("active-petals");
-    } else {
-      petalToggle.classList.add("active-petals");
-    }
+  if (emberToggle && embersCanvas) {
+    embersCanvas.classList.toggle("embers-hidden", !embersEnabled);
+    emberToggle.classList.toggle("active-embers", embersEnabled);
 
-    petalToggle.addEventListener("click", () => {
-      petalsEnabled = !petalsEnabled;
-      localStorage.setItem("harsh-sakura-petals", petalsEnabled ? "on" : "off");
-      sakuraCanvas.classList.toggle("petals-hidden", !petalsEnabled);
-      petalToggle.classList.toggle("active-petals", petalsEnabled);
-      petalToggle.title = petalsEnabled
-        ? "Pause Sakura Petals"
-        : "Enable Sakura Petals";
+    emberToggle.addEventListener("click", () => {
+      embersEnabled = !embersEnabled;
+      localStorage.setItem("harsh-aot-embers", embersEnabled ? "on" : "off");
+      embersCanvas.classList.toggle("embers-hidden", !embersEnabled);
+      emberToggle.classList.toggle("active-embers", embersEnabled);
+      emberToggle.title = embersEnabled
+        ? "Pause Floating Embers"
+        : "Enable Floating Embers";
     });
   }
 
@@ -68,109 +64,94 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  if (sakuraCanvas && !prefersReducedMotion) {
-    const ctx = sakuraCanvas.getContext("2d");
-    let width = (sakuraCanvas.width = window.innerWidth);
-    let height = (sakuraCanvas.height = window.innerHeight);
-    let mouseDrift = 0;
+  if (embersCanvas && !prefersReducedMotion) {
+    const ctx = embersCanvas.getContext("2d");
+    let width = (embersCanvas.width = window.innerWidth);
+    let height = (embersCanvas.height = window.innerHeight);
+    let windOffset = 0;
 
     window.addEventListener("resize", () => {
-      width = sakuraCanvas.width = window.innerWidth;
-      height = sakuraCanvas.height = window.innerHeight;
+      width = embersCanvas.width = window.innerWidth;
+      height = embersCanvas.height = window.innerHeight;
     });
 
     window.addEventListener("mousemove", (e) => {
-      mouseDrift = (e.clientX / width - 0.5) * 0.9;
+      windOffset = (e.clientX / width - 0.5) * 0.85;
     });
 
-    const PETAL_COUNT = window.innerWidth < 768 ? 18 : 30;
-    const petalPaletteDark = [
-      "rgba(255, 110, 155, 0.72)",
-      "rgba(255, 165, 195, 0.65)",
-      "rgba(255, 51, 102, 0.5)",
-      "rgba(0, 229, 255, 0.28)",
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 22 : 40;
+    const emberPaletteDark = [
+      "rgba(232, 176, 89, 0.82)",  // Titan Lightning Gold
+      "rgba(214, 64, 69, 0.72)",   // Red Signal Flare Ember
+      "rgba(255, 224, 150, 0.75)", // Bright Spark
+      "rgba(140, 224, 181, 0.35)", // Faint Green Flare Ash
     ];
-    const petalPaletteLight = [
-      "rgba(230, 57, 70, 0.55)",
-      "rgba(244, 114, 152, 0.62)",
-      "rgba(255, 175, 200, 0.72)",
+    const emberPaletteLight = [
+      "rgba(156, 107, 31, 0.52)",  // Brass Dust
+      "rgba(158, 42, 43, 0.45)",   // Crimson Ash
+      "rgba(31, 78, 61, 0.38)",    // Scout Green Fleck
     ];
 
-    function createPetal(randomY = false) {
+    function createEmber(randomY = false) {
+      const isSpark = Math.random() > 0.38;
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -20 - Math.random() * 60,
-        size: 5 + Math.random() * 7,
-        speedY: 0.65 + Math.random() * 1.15,
-        speedX: -0.5 + Math.random() * 1.1,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.035,
-        wobblePhase: Math.random() * Math.PI * 2,
-        wobbleSpeed: 0.015 + Math.random() * 0.02,
+        y: randomY ? Math.random() * height : height + 15 + Math.random() * 60,
+        radius: isSpark ? 1.4 + Math.random() * 2.4 : 2.5 + Math.random() * 2.2,
+        speedY: 0.55 + Math.random() * 1.45,
+        speedX: -0.4 + Math.random() * 0.9,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.015 + Math.random() * 0.025,
+        alpha: 0.4 + Math.random() * 0.6,
         colorIndex: Math.floor(Math.random() * 4),
+        isSpark,
       };
     }
 
-    const petals = Array.from({ length: PETAL_COUNT }, () => createPetal(true));
+    const embers = Array.from({ length: PARTICLE_COUNT }, () =>
+      createEmber(true)
+    );
 
-    function drawPetal(p, isLight) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.angle);
-      const palette = isLight ? petalPaletteLight : petalPaletteDark;
-      ctx.fillStyle = palette[p.colorIndex % palette.length];
-
-      // Crisp curved sakura petal silhouette
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(
-        -p.size,
-        -p.size * 0.45,
-        -p.size * 0.65,
-        -p.size * 1.45,
-        0,
-        -p.size * 1.15
-      );
-      ctx.bezierCurveTo(
-        p.size * 0.65,
-        -p.size * 1.45,
-        p.size,
-        -p.size * 0.45,
-        0,
-        0
-      );
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function animatePetals() {
+    function animateEmbers() {
       ctx.clearRect(0, 0, width, height);
-      if (petalsEnabled) {
+      if (embersEnabled) {
         const isLight = htmlEl.getAttribute("data-theme") === "light";
-        for (let i = 0; i < petals.length; i++) {
-          const p = petals[i];
-          p.wobblePhase += p.wobbleSpeed;
-          p.x += p.speedX + Math.sin(p.wobblePhase) * 0.55 + mouseDrift;
-          p.y += p.speedY;
-          p.angle += p.spin;
+        const palette = isLight ? emberPaletteLight : emberPaletteDark;
 
-          if (p.y > height + 30 || p.x > width + 40 || p.x < -40) {
-            petals[i] = createPetal(false);
+        for (let i = 0; i < embers.length; i++) {
+          const p = embers[i];
+          p.swayPhase += p.swaySpeed;
+          p.y -= p.speedY;
+          p.x += p.speedX + Math.sin(p.swayPhase) * 0.5 + windOffset;
+
+          if (p.y < -25 || p.x < -30 || p.x > width + 30) {
+            embers[i] = createEmber(false);
+            continue;
           }
-          drawPetal(p, isLight);
+
+          ctx.save();
+          ctx.fillStyle = palette[p.colorIndex % palette.length];
+          if (p.isSpark && !isLight) {
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = "rgba(232, 176, 89, 0.7)";
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
       }
-      requestAnimationFrame(animatePetals);
+      requestAnimationFrame(animateEmbers);
     }
 
-    requestAnimationFrame(animatePetals);
+    requestAnimationFrame(animateEmbers);
   }
 
   /* ------------------------------------------------------------------------
-     3. INTERACTIVE ANIME / REAL PORTRAIT TOGGLE (ABOUT SECTION)
+     3. INTERACTIVE SCOUT / REAL PORTRAIT SWITCH (ABOUT SECTION)
      ------------------------------------------------------------------------ */
   const portraitFrame = document.getElementById("portraitFrame");
-  const modeAnimeBtn = document.getElementById("modeAnimeBtn");
+  const modeScoutBtn = document.getElementById("modeScoutBtn");
   const modeRealBtn = document.getElementById("modeRealBtn");
   const portraitCaptionText = document.getElementById("portraitCaptionText");
 
@@ -178,17 +159,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!portraitFrame) return;
     const isReal = mode === "real";
     portraitFrame.classList.toggle("show-real", isReal);
-    if (modeAnimeBtn) modeAnimeBtn.classList.toggle("active", !isReal);
+    if (modeScoutBtn) modeScoutBtn.classList.toggle("active", !isReal);
     if (modeRealBtn) modeRealBtn.classList.toggle("active", isReal);
     if (portraitCaptionText) {
       portraitCaptionText.textContent = isReal
         ? "REAL // ハルシュ・トリパティ"
-        : "ANIME // ハルシュ・トリパティ";
+        : "SCOUT // 調査兵団・ハルシュ";
     }
   }
 
-  if (modeAnimeBtn) {
-    modeAnimeBtn.addEventListener("click", () => setPortraitMode("anime"));
+  if (modeScoutBtn) {
+    modeScoutBtn.addEventListener("click", () => setPortraitMode("scout"));
   }
   if (modeRealBtn) {
     modeRealBtn.addEventListener("click", () => setPortraitMode("real"));
@@ -230,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     5. RIGHT-SIDE SCROLL KATANA GAUGE & BACK TO TOP
+     5. RIGHT-SIDE ODM GAS GAUGE & BACK TO TOP FLARE BUTTON
      ------------------------------------------------------------------------ */
   const progressBar = document.getElementById("scroll-indicator");
   const scrollBar = document.getElementById("scroll-bar");
@@ -246,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (progressBar) {
       progressBar.style.height = `${Math.min(100, Math.max(0, scrollPercent))}%`;
     }
-
     if (backToTopButton) {
       backToTopButton.classList.toggle("show", scrollTop > 320);
     }
@@ -283,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     6. ANIME EPISODE CUT-IN LOADER & GSAP SCROLL REVEALS
+     6. TITAN-LIGHTNING LOADER & GSAP SCROLL REVEALS
      ------------------------------------------------------------------------ */
   const loadingOverlay = document.getElementById("loading");
   const letters = document.querySelectorAll(".loading-text span");
@@ -304,15 +284,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (letters.length > 0 && loadingOverlay) {
       gsap.to(letters, {
         opacity: 1,
-        y: 0,
         duration: 0.45,
         stagger: 0.08,
-        ease: "back.out(1.7)",
+        ease: "power3.out",
         onComplete: () => {
-          setTimeout(hideLoader, 380);
+          setTimeout(hideLoader, 420);
         },
       });
-      // Safety timeout so loader never gets stuck
       setTimeout(hideLoader, 2400);
     }
 
@@ -336,42 +314,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (typeof ScrollTrigger !== "undefined") {
-      gsap.utils
-        .toArray(".reveal-card")
-        .forEach((card, index) => {
-          gsap.from(card, {
-            opacity: 0,
-            y: 36,
-            duration: 0.55,
-            ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 90%",
-              once: true,
-            },
-            delay: (index % 3) * 0.07,
-          });
+      gsap.utils.toArray(".reveal-card").forEach((card, index) => {
+        gsap.from(card, {
+          opacity: 0,
+          y: 34,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            once: true,
+          },
+          delay: (index % 3) * 0.07,
         });
+      });
     }
   } else {
     setTimeout(hideLoader, 450);
   }
 
   /* ------------------------------------------------------------------------
-     7. INTERACTIVE PROJECT DOSSIER MODAL
+     7. INTERACTIVE OPERATION DOSSIER MODAL
      ------------------------------------------------------------------------ */
-  const projectData = {
+  const operationData = {
     yathartha: {
-      arc: "ARC 01 // 位置追跡システム",
+      op: "OP 01 // 位置追跡作戦",
       title: "Yathartha Connect",
-      subtitle: "Safety-Focused Android Application",
-      banner: "assets/project-yathartha.jpg",
+      subtitle: "Safety-Focused Android Reconnaissance App",
+      banner: "assets/aot-project-yathartha.jpg",
       description:
-        "A safety-focused Android mobile application engineered in Kotlin with real-time GPS location tracking, one-tap emergency SOS alerts, live route sharing powered by Google Maps API, and synchronized cloud data via Firebase.",
+        "A safety-focused Android mobile application engineered in Kotlin with real-time GPS location tracking, one-tap emergency SOS alerts, live route sharing via Google Maps API, and synchronized cloud telemetry powered by Firebase.",
       highlights: [
         "Real-time location tracking with live coordinate broadcasting",
-        "Emergency SOS alert flow for instant safety response",
+        "Emergency SOS flare alert flow for instant safety response",
         "Integrated Google Maps API for interactive route mapping",
         "Backed by Firebase for authentication and real-time updates",
       ],
@@ -379,15 +355,15 @@ document.addEventListener("DOMContentLoaded", () => {
       github: "https://github.com/sahilihas",
     },
     qsamriddhi: {
-      arc: "ARC 02 // 分散型ガバナンス",
+      op: "OP 02 // 座標分散計画",
       title: "Q Samriddhi",
-      subtitle: "Blockchain Gaming Governance Platform",
-      banner: "assets/project-qsamriddhi.jpg",
+      subtitle: "Decentralized Blockchain Gaming Governance",
+      banner: "assets/aot-project-qsamriddhi.jpg",
       description:
-        "A decentralized blockchain governance platform designed to transform the gaming industry by addressing centralization, asset transparency, and player-driven control using verifiable smart contracts.",
+        "A decentralized blockchain governance platform designed to transform the gaming industry by addressing centralization, asset transparency, and player-driven control through verifiable smart contracts.",
       highlights: [
         "Solidity smart contracts enabling transparent governance rules",
-        "Local testing, compilation, and deployment workflows with Hardhat & Truffle",
+        "Compilation, testing, and deployment workflows with Hardhat & Truffle",
         "Tackles centralization bottlenecks with auditable on-chain logic",
         "Empowers players with verifiable ownership and community control",
       ],
@@ -395,10 +371,11 @@ document.addEventListener("DOMContentLoaded", () => {
       github: "https://github.com/sahilihas",
     },
     sentiment: {
-      arc: "ARC 03 // 感情分析研究",
+      op: "OP 03 // 感情信号解析",
       title: 'Sentiment Analysis of Users on "X"',
       subtitle: "Published AI & NLP Research Paper",
       banner: "assets/project-sentiment.jpg",
+      bannerClass: "aot-sentiment-grade",
       description:
         'A peer-reviewed research paper published in the college academic journal analyzing real-world user emotions and sentiment polarity trends on "X" using Artificial Intelligence and Natural Language Processing.',
       highlights: [
@@ -407,7 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Maps positive, neutral, and negative emotional polarity trends",
         "Demonstrates practical text analytics for public discourse",
       ],
-      stack: ["Python", "AI & NLP", "Sentiment Analysis", "Research Publication"],
+      stack: ["Python", "AI & NLP", "Sentiment Analysis", "Journal Paper"],
       github: "https://github.com/sahilihas",
     },
   };
@@ -415,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBackdrop = document.getElementById("dossierModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
   const modalBanner = document.getElementById("modalBanner");
-  const modalArc = document.getElementById("modalArc");
+  const modalOp = document.getElementById("modalOp");
   const modalTitle = document.getElementById("modalTitle");
   const modalSubtitle = document.getElementById("modalSubtitle");
   const modalDesc = document.getElementById("modalDesc");
@@ -423,13 +400,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalStack = document.getElementById("modalStack");
   const modalGithub = document.getElementById("modalGithub");
 
-  function openProjectModal(key) {
-    const data = projectData[key];
+  function openOperationModal(key) {
+    const data = operationData[key];
     if (!data || !modalBackdrop) return;
 
     modalBanner.src = data.banner;
     modalBanner.alt = data.title;
-    modalArc.textContent = data.arc;
+    modalBanner.className = `w-full h-full object-cover ${data.bannerClass || ""}`;
+    modalOp.textContent = data.op;
     modalTitle.textContent = data.title;
     modalSubtitle.textContent = data.subtitle;
     modalDesc.textContent = data.description;
@@ -438,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modalHighlights.innerHTML = data.highlights
       .map(
         (h) =>
-          `<li class="flex items-start gap-2.5 text-sm text-sub"><span class="text-accent font-bold mt-0.5">▸</span><span>${h}</span></li>`
+          `<li class="flex items-start gap-2.5 text-sm text-sub"><span class="text-gold font-bold mt-0.5">◆</span><span>${h}</span></li>`
       )
       .join("");
 
@@ -450,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "hidden";
   }
 
-  function closeProjectModal() {
+  function closeOperationModal() {
     if (!modalBackdrop) return;
     modalBackdrop.classList.remove("open");
     document.body.style.overflow = "";
@@ -458,26 +436,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-open-dossier]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openProjectModal(btn.getAttribute("data-open-dossier"));
+      openOperationModal(btn.getAttribute("data-open-dossier"));
     });
   });
 
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener("click", closeProjectModal);
-  }
-
+  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeOperationModal);
   if (modalBackdrop) {
     modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeProjectModal();
+      if (e.target === modalBackdrop) closeOperationModal();
     });
   }
-
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeProjectModal();
+    if (e.key === "Escape") closeOperationModal();
   });
 
   /* ------------------------------------------------------------------------
-     8. LIVE GITHUB STATS FOR @sahilihas
+     8. LIVE GITHUB RECON STATS (@sahilihas)
      ------------------------------------------------------------------------ */
   async function loadGitHubStats() {
     try {
@@ -503,13 +477,13 @@ document.addEventListener("DOMContentLoaded", () => {
           followersEl.textContent = user.followers;
       }
     } catch (_) {
-      // Keep default values cleanly when offline or rate-limited
+      // Retain clean default values when offline
     }
   }
   loadGitHubStats();
 
   /* ------------------------------------------------------------------------
-     9. COPY EMAIL HELPER & CONTACT FORM HANDLER
+     9. ONE-CLICK EMAIL COPY & SIGNAL DISPATCH FORM
      ------------------------------------------------------------------------ */
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   if (copyEmailBtn) {
@@ -517,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
       navigator.clipboard?.writeText("harsh21tripathi@gmail.com").then(() => {
         const original = copyEmailBtn.innerHTML;
         copyEmailBtn.innerHTML =
-          '<i class="fas fa-check mr-1.5"></i><span>Copied!</span>';
+          '<i class="fas fa-check mr-1"></i><span>Copied!</span>';
         setTimeout(() => {
           copyEmailBtn.innerHTML = original;
         }, 1800);
@@ -533,14 +507,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = document.getElementById("senderEmail")?.value.trim() || "";
       const subject =
         document.getElementById("senderSubject")?.value.trim() ||
-        "Portfolio Inquiry";
+        "Survey Corps Dispatch";
       const message =
         document.getElementById("senderMessage")?.value.trim() || "";
 
       const mailtoLink = `mailto:harsh21tripathi@gmail.com?subject=${encodeURIComponent(
         `${subject} — from ${name}`
       )}&body=${encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        `Name: ${name}\nEmail: ${email}\n\nDispatch:\n${message}`
       )}`;
       window.location.href = mailtoLink;
     });
